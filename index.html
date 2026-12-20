@@ -43,27 +43,50 @@
     }
 
     html[data-theme="cream"] {
-      --bg: #f4eee2;
-      --bg-elev: #fbf7ef;
-      --bg-soft: #eae1d0;
-      --surface: #fcf9f2;
-      --card-back: #fffdf8;
-      --card-back-ink: #1f1b16;
-      --card-back-muted: #685d4e;
-      --card-back-line: rgba(31, 27, 22, 0.12);
-      --ink: #1e1a16;
-      --ink-muted: #5d5345;
-      --ink-subtle: #837664;
+      --bg: #f6f4ef;
+      --bg-elev: #ffffff;
+      --bg-soft: #ece9e1;
+      --surface: #ffffff;
+      --card-back: #ffffff;
+      --card-back-ink: #1a1a18;
+      --card-back-muted: #5d5d56;
+      --card-back-line: rgba(26, 26, 24, 0.1);
+      --ink: #181816;
+      --ink-muted: #57574f;
+      --ink-subtle: #7c7c72;
       --accent: #1b8f42;
       --accent-hover: #157736;
-      --accent-soft: rgba(27, 143, 66, 0.14);
+      --accent-soft: rgba(27, 143, 66, 0.13);
       --accent-ink: #ffffff;
-      --border: rgba(30, 26, 22, 0.11);
-      --border-strong: rgba(30, 26, 22, 0.22);
-      --danger: #b84231;
-      --danger-soft: rgba(184, 66, 49, 0.12);
-      --shadow-cover: 0 22px 46px rgba(48, 34, 18, 0.22), 0 6px 16px rgba(48, 34, 18, 0.14);
-      --shadow-soft: 0 8px 22px rgba(48, 34, 18, 0.1);
+      --border: rgba(24, 24, 22, 0.1);
+      --border-strong: rgba(24, 24, 22, 0.2);
+      --danger: #c43d2c;
+      --danger-soft: rgba(196, 61, 44, 0.11);
+      --shadow-cover: 0 20px 44px rgba(24, 24, 20, 0.22), 0 6px 16px rgba(24, 24, 20, 0.12);
+      --shadow-soft: 0 8px 22px rgba(24, 24, 20, 0.08);
+    }
+
+    html[data-theme="cream"] body {
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    html[data-theme="cream"] .quick-add-backdrop {
+      background: rgba(24, 24, 20, 0.26);
+    }
+
+    html[data-theme="cream"] .quick-add-form,
+    html[data-theme="cream"] .quick-add-results {
+      box-shadow: 0 18px 42px rgba(24, 24, 20, 0.18);
+    }
+
+    html[data-theme="cream"] .dot-nav-wing {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 26px rgba(24, 24, 20, 0.12);
+    }
+
+    html[data-theme="cream"] .toast {
+      background: #1a1a18;
+      color: #f7f5f0;
     }
 
     *, *::before, *::after {
@@ -1750,6 +1773,150 @@
     }
 
     /* Empty State */
+    /* Messy Floor Pile of Book Spines View */
+    .pile-view {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 28px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .pile-stage {
+      position: relative;
+      width: min(380px, 88vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-top: auto;
+    }
+
+    .pile-floor-shadow {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html[data-theme="cream"] .pile-floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(24, 24, 20, 0.24) 0%, rgba(24, 24, 20, 0) 74%);
+    }
+
+    .pile-spine {
+      position: relative;
+      width: var(--spine-w, 94%);
+      height: var(--spine-h, 40px);
+      margin-top: -2px;
+      border-radius: 7px 9px 9px 7px;
+      border: 1px solid var(--spine-border, rgba(255, 255, 255, 0.14));
+      background-color: var(--spine-bg, #242629);
+      background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 22%,
+        rgba(0, 0, 0, 0.02) 55%,
+        rgba(0, 0, 0, 0.24) 100%
+      );
+      color: var(--spine-ink, #f6f2e9);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 22px;
+      cursor: pointer;
+      text-align: left;
+      transform: translate3d(var(--spine-x, 0px), 0, 0) rotate(var(--spine-r, 0deg));
+      transform-origin: center center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  z-index 0s;
+      animation: spineDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--spine-delay, 0ms);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle cloth/foil spine bands near left & right ends */
+    .pile-spine::before,
+    .pile-spine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--spine-band, rgba(255, 255, 255, 0.18));
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .pile-spine::before { left: 11px; }
+    .pile-spine::after { right: 11px; }
+
+    .pile-spine:hover,
+    .pile-spine:focus-visible {
+      z-index: 50 !important;
+      transform: translate3d(var(--spine-x, 0px), -4px, 0) rotate(0deg) scale(1.03);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      outline: none;
+    }
+
+    .pile-spine:active {
+      transform: translate3d(var(--spine-x, 0px), -1px, 0) rotate(0deg) scale(1.01);
+    }
+
+    .pile-spine-title {
+      font-family: var(--serif);
+      font-size: clamp(12.5px, 3.2vw, 14.5px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--spine-title-ink, var(--spine-ink, #f6f2e9));
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .pile-spine-author {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--spine-muted, rgba(246, 242, 233, 0.72));
+      flex-shrink: 0;
+      max-width: 34%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes spineDrop {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--spine-x, 0px), -28px, 0) rotate(calc(var(--spine-r, 0deg) * 1.4));
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(var(--spine-x, 0px), 0, 0) rotate(var(--spine-r, 0deg));
+      }
+    }
+
     .empty-state {
       width: 100%;
       padding: 48px 20px;
@@ -2060,6 +2227,373 @@
     .hidden {
       display: none !important;
     }
+  
+    /* === Stack App Blueprint Motion & Layout Upgrades === */
+    :root {
+      --ease-inout: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      --ease-glide: cubic-bezier(0.42, 0, 0.24, 1);
+      --ease-dock: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+
+    body, .app-shell, .browse-toolbar, .search-wrap, .dot-nav-wing, .center-dot, .drawer, .confirm-card {
+      transition: background-color 260ms var(--ease-inout), color 260ms var(--ease-inout), border-color 260ms var(--ease-inout);
+    }
+
+    .stack-stage {
+      width: min(76vw, 326px) !important;
+      height: min(63dvh, 488px) !important;
+      position: relative;
+      perspective: 1400px;
+      margin: 0 auto;
+    }
+
+    .deck-card {
+      transition:
+        transform 340ms var(--ease-glide),
+        opacity 340ms var(--ease-glide),
+        box-shadow 340ms var(--ease-glide);
+      border-color: var(--border-strong, rgba(255, 255, 255, 0.16));
+    }
+
+    .deck-card.gliding {
+      transition:
+        transform 340ms var(--ease-glide),
+        opacity 340ms var(--ease-glide) !important;
+    }
+
+    .deck-card.spring-back {
+      transition: transform 260ms var(--ease-inout) !important;
+    }
+
+    .deck-card.dragging {
+      transition: none !important;
+    }
+
+    .deck-card.intro-deal {
+      transition:
+        transform 460ms var(--ease-inout),
+        opacity 460ms var(--ease-inout) !important;
+    }
+
+    /* Keep single source of truth for slot-swap 3D flip (no double-rotation on .is-swapped) */
+    .card-flip-inner {
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform-origin: 0% 50%;
+      -webkit-transform-origin: 0% 50%;
+      will-change: transform;
+      transition: transform 0.62s var(--ease-inout) !important;
+    }
+
+    .card-flip-inner.no-transition {
+      transition: none !important;
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .card-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 26px;
+      text-align: center;
+      background-image: none !important;
+    }
+
+    .card-back::before, .card-back::after {
+      display: none !important;
+      content: none !important;
+    }
+
+    .back-only-note {
+      font-size: clamp(15px, 4.1vw, 17.5px);
+      line-height: 1.56;
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      max-width: 26ch;
+      margin: 0 auto;
+    }
+
+    /* Collapsible bottom center-dot toolbar wings aligned 20px from edges */
+    .dot-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 60;
+      padding: 0 20px;
+    }
+
+    .dot-nav-wing {
+      position: absolute;
+      top: 50%;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) scale(0.92);
+      transition:
+        opacity 300ms var(--ease-dock),
+        transform 300ms var(--ease-dock);
+    }
+
+    .dot-nav-left {
+      left: 20px;
+    }
+
+    .dot-nav-right {
+      right: 20px;
+    }
+
+    .dot-nav.is-open .dot-nav-wing {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .dot-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-dot-btn {
+      width: 48px;
+      height: 48px;
+      pointer-events: auto;
+    }
+
+    .center-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--accent, #1e9e49);
+      border: 2px solid var(--accent, #1e9e49);
+      transition:
+        transform 300ms var(--ease-dock),
+        background-color 300ms var(--ease-dock),
+        border-color 300ms var(--ease-dock),
+        box-shadow 300ms var(--ease-dock);
+    }
+
+    .dot-nav.is-open .center-dot {
+      background: transparent;
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px var(--accent-soft, rgba(30, 158, 73, 0.18));
+    }
+
+    /* Smooth view crossfades */
+    .stack-view, .grid-view, .list-view, .pile-view {
+      transition: opacity 280ms var(--ease-inout);
+    }
+
+    /* Remove Quick Add popover styles if any leak */
+    .quick-add-backdrop { display: none !important; }
+
+    /* Hidden iOS Safari 17.4+/18+ switch haptic hook */
+    .haptic-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .deck-card, .card-flip-inner, .dot-nav-wing, .center-dot, .stack-view, .grid-view, .list-view, .pile-view {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  
+    /* === Bottom Dot Toolbar Overlap Fix & Mobile-Safe Book Pile Polish === */
+    .dot-nav {
+      padding: 0 12px !important;
+      height: 52px !important;
+    }
+
+    .dot-nav-wing {
+      gap: 0px !important;
+      max-width: calc(50vw - 28px) !important;
+    }
+
+    .dot-nav-left {
+      left: 12px !important;
+    }
+
+    .dot-nav-right {
+      right: 12px !important;
+    }
+
+    .dot-icon-btn {
+      width: 36px !important;
+      height: 40px !important;
+      flex: 0 0 auto;
+    }
+
+    .center-dot-btn {
+      width: 38px !important;
+      height: 44px !important;
+    }
+
+    .dot-icon-btn svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    @media (min-width: 480px) {
+      .dot-nav { padding: 0 20px !important; }
+      .dot-nav-left { left: 20px !important; }
+      .dot-nav-right { right: 20px !important; }
+      .dot-nav-wing { gap: 6px !important; }
+      .dot-icon-btn { width: 44px !important; height: 44px !important; }
+      .dot-icon-btn svg { width: 22px !important; height: 22px !important; }
+    }
+
+    /* Book Pile mobile-safe width + exact 36px clearance above bottom nav */
+    .pile-view {
+      padding: 24px 20px calc(18px + 52px + 36px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .pile-stage {
+      width: min(332px, calc(100vw - 56px)) !important;
+      padding-bottom: 0 !important;
+    }
+
+    .pile-floor-shadow {
+      bottom: -10px !important;
+    }
+
+    .pile-spine {
+      padding: 0 18px !important;
+      gap: 8px !important;
+    }
+
+    .pile-spine::before { left: 9px !important; }
+    .pile-spine::after { right: 9px !important; }
+
+  
+    /* === Minimal 3/4 Perspective Book Pile View === */
+    .pile-view {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 18px 18px calc(18px + 52px + 36px + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .pile-stage {
+      position: relative;
+      width: min(334px, calc(100vw - 44px)) !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 0 !important;
+      margin-top: auto;
+      gap: 0;
+    }
+
+    .pile-book-btn {
+      position: relative;
+      width: var(--book-w, 90%);
+      height: var(--book-h, 30px);
+      display: block;
+      margin-top: -3px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transform: translate3d(var(--book-x, 0px), 0, 0) rotate(var(--book-r, 0deg));
+      transform-origin: center center;
+      transition: transform 220ms var(--ease-inout), filter 220ms var(--ease-inout);
+      animation: spineDrop 0.42s var(--ease-inout) both;
+      animation-delay: var(--book-delay, 0ms);
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
+
+    html[data-theme="cream"] .pile-book-btn {
+      filter: drop-shadow(0 3px 6px rgba(24, 20, 14, 0.14));
+    }
+
+    .pile-book-btn:first-child {
+      margin-top: 0;
+    }
+
+    .pile-book-btn svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .pile-book-title {
+      position: absolute;
+      left: 6.5%;
+      right: 33%;
+      top: 50%;
+      transform: translateY(calc(-50% + var(--title-y, 0px)));
+      font-family: var(--sans);
+      font-size: var(--title-fs, 11.5px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      color: var(--spine-ink, #f4eee4);
+    }
+
+    .pile-book-btn:hover,
+    .pile-book-btn:focus-visible {
+      z-index: 60 !important;
+      transform: translate3d(var(--book-x, 0px), -3px, 0) scale(1.03) rotate(0deg);
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4));
+      outline: none;
+    }
+
+    .pile-book-btn:active {
+      transform: translate3d(var(--book-x, 0px), -1px, 0) scale(1.01) rotate(0deg);
+    }
+
+    .pile-floor-shadow {
+      position: absolute;
+      bottom: -10px !important;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html[data-theme="cream"] .pile-floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(24, 24, 20, 0.16) 0%, rgba(24, 24, 20, 0) 74%);
+    }
   </style>
 </head>
 <body>
@@ -2089,6 +2623,9 @@
       <!-- List View -->
       <section id="listView" class="list-view hidden" aria-label="Book reading list"></section>
 
+      <!-- Pile of Spines View -->
+      <section id="pileView" class="pile-view hidden" aria-label="Unorganized pile of book spines"></section>
+
       <!-- Empty State -->
       <section id="emptyState" class="empty-state hidden">
         <h3>No matching books</h3>
@@ -2109,6 +2646,9 @@
         <button class="dot-icon-btn seg-btn" data-view="list" type="button" role="tab" aria-selected="false" aria-label="List view" title="List view">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
         </button>
+        <button class="dot-icon-btn seg-btn" data-view="pile" type="button" role="tab" aria-selected="false" aria-label="Pile view" title="Book pile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="16" width="18" height="4.5" rx="1.2"/><rect x="4.5" y="10.8" width="16" height="4.5" rx="1.2" transform="rotate(-3 12.5 13)"/><rect x="3.5" y="5.2" width="16.5" height="4.5" rx="1.2" transform="rotate(2.5 11.75 7.45)"/></svg>
+        </button>
       </div>
 
       <button class="center-dot-btn" id="centerDotBtn" type="button" aria-expanded="false" aria-label="Toggle toolbar" title="Toggle toolbar">
@@ -2116,8 +2656,12 @@
       </button>
 
       <div class="dot-nav-wing dot-nav-right">
-        <button class="dot-icon-btn dot-add-btn" id="addBookBtn" type="button" aria-label="Add book" title="Add book">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <button class="dot-icon-btn" id="searchToggleBtn" type="button" aria-label="Search books" title="Search books">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="dot-icon-btn" id="themeToggleBtn" type="button" aria-label="Switch to light mode" title="Switch theme">
+          <svg id="themeIconSun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </nav>
@@ -2131,7 +2675,7 @@
   <div class="modal-backdrop" id="bookDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer">
       <div class="drawer-head">
-        <h2 class="drawer-title" id="drawerTitle">Add Book</h2>
+        <h2 class="drawer-title" id="drawerTitle">Edit Book</h2>
         <button class="btn btn-icon" id="drawerCloseBtn" type="button" aria-label="Close">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -2241,32 +2785,26 @@
     </div>
   </div>
 
-  <!-- Single-Field Quick Add Book Popover -->
-  <div id="quickAddBackdrop" class="quick-add-backdrop" role="dialog" aria-modal="true" aria-label="Add a book">
-    <div class="quick-add-stack">
-      <div id="quickAddResults" class="quick-add-results hidden" role="listbox" aria-label="Matching books"></div>
-      <form id="quickAddForm" class="quick-add-form" autocomplete="off">
-        <input id="quickAddInput" class="quick-add-input" type="text" placeholder="Type a book title..." enterkeyhint="search" />
-        <button id="quickAddSubmit" class="quick-add-submit" type="submit" aria-label="Search and add book" title="Search and add book">
-          <svg id="quickAddArrowIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          <span id="quickAddSpinner" class="quick-add-spinner hidden" aria-hidden="true"></span>
-        </button>
-      </form>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="checkbox" switch id="hapticSwitch" class="haptic-hidden" aria-hidden="true" tabindex="-1" />
+  <label for="hapticSwitch" id="hapticLabel" class="haptic-hidden" aria-hidden="true"></label>
 
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "zach_2026_books_v4";
-      const LEGACY_STORAGE_KEYS = ["zach_2026_books_v3", "zach_2026_books_v2", "zach_2026_books_v1"];
-      const DCC_IDS = new Set(["gr-2026-01", "gr-2026-14", "gr-2026-17", "gr-2026-18"]);
-      const THEME_KEY = "zach_2026_theme_v1";
+      const STORAGE_KEY = "zach_2026_books_v6";
+      const LEGACY_STORAGE_KEYS = [
+        "zach_2026_books_v5",
+        "zach_2026_books_v4",
+        "zach_2026_books_v3",
+        "zach_2026_books_v2",
+        "zach_2026_books_v1"
+      ];
+      const DISMISSED_KEY = "zach_2026_dismissed_v1";
+      const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1e0foPDwGQi17PKa495clyBu-8gqLT5ud2a7AAbhAd0s/gviz/tq?tqx=out:csv&sheet=Books";
 
-      /* 12 Curated Bookstore Color Palettes */
+      /* Baked-in 2026 reading snapshot for instant offline-safe first paint */
       const PALETTES = [
         { id: "oxblood", name: "Oxblood & Gold", bg: "linear-gradient(155deg, #5d1b24 0%, #310d12 100%)", ink: "#f6ebd4", accent: "#d8a657", motif: "frame" },
         { id: "midnight", name: "Midnight & Brass", bg: "linear-gradient(155deg, #1b2f4b 0%, #0e1726 100%)", ink: "#f2ece0", accent: "#ddb060", motif: "compass" },
@@ -2282,383 +2820,501 @@
         { id: "marine", name: "Deep Sea & Mint", bg: "linear-gradient(155deg, #143642 0%, #091a20 100%)", ink: "#e8f6f2", accent: "#77c9b6", motif: "wave" }
       ];
 
-      /* Grounded 2026 Reading List from Zach's Goodreads "You finished" Emails */
       const SEED_BOOKS = [
         {
-          id: "gr-2026-19",
-          title: "In the Lives of Puppets",
-          author: "TJ Klune",
-          series: "",
-          genre: "Sci-Fi / Fantasy",
-          finishedMonth: "2026-11",
-          finishedDate: "Nov 28, 2026",
-          rating: 4,
-          note: "Heartfelt sci-fi retelling of Pinocchio centered on a found family of robots and one human in a forest home.",
-          quote: "",
-          paletteId: "moss",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1653067105l/61135560._SY475_.jpg"
+                "id": "book-19",
+                "title": "In the Lives of Puppets",
+                "author": "TJ Klune",
+                "series": "",
+                "genre": "Sci-Fi / Fantasy",
+                "dateFinished": "Nov 28, 2026",
+                "finishedMonth": "2026-11",
+                "rating": 4,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1653067105l/61135560._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#1b3d33",
+                "backAccent": "#e8c47a",
+                "note": "In a sunlit forest home of quirky robots, a human named Victor accidentally repairs a lethal android and drags his found family into a rescue mission across the City of Electric Dreams.",
+                "summary": "In a sunlit forest home of quirky robots, a human named Victor accidentally repairs a lethal android and drags his found family into a rescue mission across the City of Electric Dreams.",
+                "quote": "",
+                "pages": 432,
+          "visible": true
         },
         {
-          id: "gr-2026-18",
-          title: "The Gate of the Feral Gods",
-          author: "Matt Dinniman",
-          series: "Dungeon Crawler Carl #4",
-          genre: "LitRPG / Sci-Fantasy",
-          finishedMonth: "2026-11",
-          finishedDate: "Nov 20, 2026",
-          rating: 5,
-          note: "Fourth floor-deep survival game installment with high-stakes dungeon mechanics, dark humor, and escalating chaos.",
-          quote: "",
-          paletteId: "terracotta",
-          coverUrl: "https://images.penguinrandomhouse.com/cover/9780593955970",
-          coverFallbackUrl: "https://covers.openlibrary.org/b/isbn/9780593955970-L.jpg?default=false"
+                "id": "book-18",
+                "title": "The Gate of the Feral Gods",
+                "author": "Matt Dinniman",
+                "series": "Dungeon Crawler Carl #4",
+                "genre": "LitRPG / Sci-Fantasy",
+                "dateFinished": "Nov 20, 2026",
+                "finishedMonth": "2026-11",
+                "rating": 5,
+                "coverUrl": "https://images.penguinrandomhouse.com/cover/9780593955970",
+                "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593955970-L.jpg?default=false",
+                "backColor": "#0b0e12",
+                "backAccent": "#2ae6ff",
+                "note": "Carl and Princess Donut drop into the sprawling Bubble floor, where each themed dome hides escalating traps, bizarre factions, and a deadly race to prevent a system-wide catastrophe.",
+                "summary": "Carl and Princess Donut drop into the sprawling Bubble floor, where each themed dome hides escalating traps, bizarre factions, and a deadly race to prevent a system-wide catastrophe.",
+                "quote": "",
+                "pages": 608,
+          "visible": true
         },
         {
-          id: "gr-2026-17",
-          title: "The Dungeon Anarchist's Cookbook",
-          author: "Matt Dinniman",
-          series: "Dungeon Crawler Carl #3",
-          genre: "LitRPG / Sci-Fantasy",
-          finishedMonth: "2026-09",
-          finishedDate: "Sep 18, 2026",
-          rating: 4,
-          note: "Set in the tangled Iron Tangle transit labyrinth—where Carl uncovers the hidden legacy of the Cookbook.",
-          quote: "",
-          paletteId: "charcoal",
-          coverUrl: "https://images.penguinrandomhouse.com/cover/9780593820285",
-          coverFallbackUrl: "https://covers.openlibrary.org/b/isbn/9780593820285-L.jpg?default=false"
+                "id": "book-17",
+                "title": "The Dungeon Anarchist's Cookbook",
+                "author": "Matt Dinniman",
+                "series": "Dungeon Crawler Carl #3",
+                "genre": "LitRPG / Sci-Fantasy",
+                "dateFinished": "Sep 18, 2026",
+                "finishedMonth": "2026-09",
+                "rating": 4,
+                "coverUrl": "https://images.penguinrandomhouse.com/cover/9780593820285",
+                "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593820285-L.jpg?default=false",
+                "backColor": "#0c0e10",
+                "backAccent": "#d9f029",
+                "note": "Trapped inside a labyrinthine subterranean train network, Carl receives a banned cookbook written by past crawlers—giving him a ruthless edge against the dungeon's showrunners.",
+                "summary": "Trapped inside a labyrinthine subterranean train network, Carl receives a banned cookbook written by past crawlers—giving him a ruthless edge against the dungeon's showrunners.",
+                "quote": "",
+                "pages": 544,
+          "visible": true
         },
         {
-          id: "gr-2026-16",
-          title: "The Strength of the Few",
-          author: "James Islington",
-          series: "Hierarchy #2",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-09",
-          finishedDate: "Sep 2, 2026",
-          rating: 0,
-          note: "Direct sequel to The Will of the Many—follows Vis across fractured worlds as the Hierarchy faces coming upheaval.",
-          quote: "",
-          paletteId: "oxblood",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1743006652l/230272982._SY475_.jpg"
+                "id": "book-16",
+                "title": "The Strength of the Few",
+                "author": "James Islington",
+                "series": "Hierarchy #2",
+                "genre": "Epic Fantasy",
+                "dateFinished": "Sep 2, 2026",
+                "finishedMonth": "2026-09",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1743006652l/230272982._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#192c46",
+                "backAccent": "#e3b868",
+                "note": "Picking up right after The Will of the Many, Vis faces the brutal political fallout of the Catenan Republic while juggling fractured identities and forces far older than the empire.",
+                "summary": "Picking up right after The Will of the Many, Vis faces the brutal political fallout of the Catenan Republic while juggling fractured identities and forces far older than the empire.",
+                "quote": "",
+                "pages": 736,
+          "visible": true
         },
         {
-          id: "gr-2026-15",
-          title: "A Drop of Corruption",
-          author: "Robert Jackson Bennett",
-          series: "Shadow of the Leviathan #2",
-          genre: "Fantasy Mystery",
-          finishedMonth: "2026-08",
-          finishedDate: "Aug 2, 2026",
-          rating: 5,
-          note: "Second Ana and Din biopunk detective mystery—an impossible case pushing both investigators to their limits.",
-          quote: "",
-          paletteId: "slate",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725377530l/213681682._SY475_.jpg"
+                "id": "book-15",
+                "title": "A Drop of Corruption",
+                "author": "Robert Jackson Bennett",
+                "series": "Shadow of the Leviathan #2",
+                "genre": "Fantasy Mystery",
+                "dateFinished": "Aug 2, 2026",
+                "finishedMonth": "2026-08",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725377530l/213681682._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#173c46",
+                "backAccent": "#7ed3d6",
+                "note": "Investigator Ana Dolabra and her enhanced assistant Dinios travel to a remote, heavily guarded canton to untangle a string of impossible deaths threatening the Empire's biopunk economy.",
+                "summary": "Investigator Ana Dolabra and her enhanced assistant Dinios travel to a remote, heavily guarded canton to untangle a string of impossible deaths threatening the Empire's biopunk economy.",
+                "quote": "",
+                "pages": 480,
+          "visible": true
         },
         {
-          id: "gr-2026-14",
-          title: "Carl's Doomsday Scenario",
-          author: "Matt Dinniman",
-          series: "Dungeon Crawler Carl #2",
-          genre: "LitRPG / Sci-Fantasy",
-          finishedMonth: "2026-07",
-          finishedDate: "Jul 20, 2026",
-          rating: 3,
-          note: "Book two of the dungeon crawl—raises the spectacle and introduces new twists, quests, and alliances.",
-          quote: "",
-          paletteId: "amber",
-          coverUrl: "https://images.penguinrandomhouse.com/cover/9780593820261",
-          coverFallbackUrl: "https://covers.openlibrary.org/b/isbn/9780593820261-L.jpg?default=false"
+                "id": "book-14",
+                "title": "Carl's Doomsday Scenario",
+                "author": "Matt Dinniman",
+                "series": "Dungeon Crawler Carl #2",
+                "genre": "LitRPG / Sci-Fantasy",
+                "dateFinished": "Jul 20, 2026",
+                "finishedMonth": "2026-07",
+                "rating": 3,
+                "coverUrl": "https://images.penguinrandomhouse.com/cover/9780593820261",
+                "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593820261-L.jpg?default=false",
+                "backColor": "#0c0e11",
+                "backAccent": "#ff7a29",
+                "note": "Forced deeper into the alien-run dungeon game show, Carl and Princess Donut battle a city overrun by monsters, rigged sponsors, and a ticking apocalypse clock.",
+                "summary": "Forced deeper into the alien-run dungeon game show, Carl and Princess Donut battle a city overrun by monsters, rigged sponsors, and a ticking apocalypse clock.",
+                "quote": "",
+                "pages": 384,
+          "visible": true
         },
         {
-          id: "gr-2026-13",
-          title: "The Will of the Many",
-          author: "James Islington",
-          series: "Hierarchy #1",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-06",
-          finishedDate: "Jun 20, 2026",
-          rating: 0,
-          note: "Roman-inspired academy epic where Vis infiltrates the Catenan Republic's elite school built on siphoning Will.",
-          quote: "",
-          paletteId: "midnight",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1670363463l/58416952._SY475_.jpg"
+                "id": "book-13",
+                "title": "The Will of the Many",
+                "author": "James Islington",
+                "series": "Hierarchy #1",
+                "genre": "Epic Fantasy",
+                "dateFinished": "Jun 20, 2026",
+                "finishedMonth": "2026-06",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1670363463l/58416952._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#541e22",
+                "backAccent": "#e6bc6a",
+                "note": "A fugitive royal orphan infiltrates the Catenan Republic's elite academy, uncovering dangerous secrets inside an empire fueled by literally siphoning the strength and will of its citizens.",
+                "summary": "A fugitive royal orphan infiltrates the Catenan Republic's elite academy, uncovering dangerous secrets inside an empire fueled by literally siphoning the strength and will of its citizens.",
+                "quote": "",
+                "pages": 720,
+          "visible": true
         },
         {
-          id: "gr-2026-12",
-          title: "Because of Winn-Dixie",
-          author: "Kate DiCamillo",
-          series: "",
-          genre: "Family Read-Aloud",
-          finishedMonth: "2026-06",
-          finishedDate: "Jun 11, 2026",
-          rating: 5,
-          note: "Warm classic about Opal and a stray dog named Winn-Dixie bringing a small Florida town together.",
-          quote: "",
-          paletteId: "linen",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1601442760l/55514365._SX318_.jpg"
+                "id": "book-12",
+                "title": "Because of Winn-Dixie",
+                "author": "Kate DiCamillo",
+                "series": "",
+                "genre": "Family Read-Aloud",
+                "dateFinished": "Jun 11, 2026",
+                "finishedMonth": "2026-06",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1601442760l/55514365._SX318_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#e5dac2",
+                "backAccent": "#a34926",
+                "note": "Ten-year-old Opal adopts a scruffy stray dog in a grocery store, and together they gradually stitch together an unlikely circle of lonely neighbors in a small Florida town.",
+                "summary": "Ten-year-old Opal adopts a scruffy stray dog in a grocery store, and together they gradually stitch together an unlikely circle of lonely neighbors in a small Florida town.",
+                "quote": "",
+                "pages": 182,
+          "visible": true
         },
         {
-          id: "gr-2026-11",
-          title: "The Tale of Despereaux",
-          author: "Kate DiCamillo",
-          series: "",
-          genre: "Family Read-Aloud",
-          finishedMonth: "2026-06",
-          finishedDate: "Jun 2, 2026",
-          rating: 4,
-          note: "A brave, oversized-eared mouse, a princess, soup, and light in the castle dungeons.",
-          quote: "",
-          paletteId: "plum",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1641509215l/60050253._SX318_.jpg"
+                "id": "book-11",
+                "title": "The Tale of Despereaux",
+                "author": "Kate DiCamillo",
+                "series": "",
+                "genre": "Family Read-Aloud",
+                "dateFinished": "Jun 2, 2026",
+                "finishedMonth": "2026-06",
+                "rating": 4,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1641509215l/60050253._SX318_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#20365e",
+                "backAccent": "#ecc978",
+                "note": "A tiny mouse with oversized ears breaks the rules by falling in love with music, stories, and a princess—setting off a fairy-tale rescue through a dark castle dungeon.",
+                "summary": "A tiny mouse with oversized ears breaks the rules by falling in love with music, stories, and a princess—setting off a fairy-tale rescue through a dark castle dungeon.",
+                "quote": "",
+                "pages": 267,
+          "visible": true
         },
         {
-          id: "gr-2026-10",
-          title: "James",
-          author: "Percival Everett",
-          series: "",
-          genre: "Literary Fiction",
-          finishedMonth: "2026-05",
-          finishedDate: "May 15, 2026",
-          rating: 0,
-          note: "Sharp reimagining of Adventures of Huckleberry Finn told from Jim's perspective along the Mississippi.",
-          quote: "",
-          paletteId: "sage",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691197651l/179550498._SY475_.jpg"
+                "id": "book-10",
+                "title": "James",
+                "author": "Percival Everett",
+                "series": "",
+                "genre": "Literary Fiction",
+                "dateFinished": "May 15, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691197651l/179550498._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#4c2419",
+                "backAccent": "#efb86c",
+                "note": "A sharp, moving reimagining of Adventures of Huckleberry Finn told from Jim's perspective as he flees slavery down the Mississippi River to reunite with his wife and daughter.",
+                "summary": "A sharp, moving reimagining of Adventures of Huckleberry Finn told from Jim's perspective as he flees slavery down the Mississippi River to reunite with his wife and daughter.",
+                "quote": "",
+                "pages": 320,
+          "visible": true
         },
         {
-          id: "gr-2026-09",
-          title: "Piranesi",
-          author: "Susanna Clarke",
-          series: "",
-          genre: "Fantasy Mystery",
-          finishedMonth: "2026-05",
-          finishedDate: "May 9, 2026",
-          rating: 5,
-          note: "Atmospheric labyrinth of infinite marble halls, rising tides, and statues hiding a quiet mystery.",
-          quote: "",
-          paletteId: "marine",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1624092003l/52702097._SY475_.jpg"
+                "id": "book-09",
+                "title": "Piranesi",
+                "author": "Susanna Clarke",
+                "series": "",
+                "genre": "Fantasy Mystery",
+                "dateFinished": "May 9, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1624092003l/52702097._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#17383e",
+                "backAccent": "#9ad2d4",
+                "note": "Piranesi lives a quiet, meticulous life cataloguing an infinite labyrinth of classical halls filled with statues and indoor tides—until new clues shatter everything he thinks he knows.",
+                "summary": "Piranesi lives a quiet, meticulous life cataloguing an infinite labyrinth of classical halls filled with statues and indoor tides—until new clues shatter everything he thinks he knows.",
+                "quote": "",
+                "pages": 272,
+          "visible": true
         },
         {
-          id: "gr-2026-08",
-          title: "The Amber Spyglass",
-          author: "Philip Pullman",
-          series: "His Dark Materials #3",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 0,
-          note: "Sweeping conclusion to Lyra and Will's journey across parallel worlds.",
-          quote: "",
-          paletteId: "amber",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1609381000l/5949392._SY475_.jpg"
+                "id": "book-08",
+                "title": "The Amber Spyglass",
+                "author": "Philip Pullman",
+                "series": "His Dark Materials #3",
+                "genre": "Epic Fantasy",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1609381000l/5949392._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#6b4514",
+                "backAccent": "#f5cf74",
+                "note": "Lyra and Will are swept toward the climax of the war against the Authority, risking everything across parallel worlds to free the dead and protect the mysterious power of Dust.",
+                "summary": "Lyra and Will are swept toward the climax of the war against the Authority, risking everything across parallel worlds to free the dead and protect the mysterious power of Dust.",
+                "quote": "",
+                "pages": 536,
+          "visible": true
         },
         {
-          id: "gr-2026-07",
-          title: "The Subtle Knife",
-          author: "Philip Pullman",
-          series: "His Dark Materials #2",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 0,
-          note: "Introduces Will Parry, Cittàgazze, and the knife that cuts windows between worlds.",
-          quote: "",
-          paletteId: "cobalt",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1447970499l/6470718._SX318_.jpg"
+                "id": "book-07",
+                "title": "The Subtle Knife",
+                "author": "Philip Pullman",
+                "series": "His Dark Materials #2",
+                "genre": "Epic Fantasy",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1447970499l/6470718._SX318_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#183448",
+                "backAccent": "#8ac4e2",
+                "note": "Lyra crosses into an eerie parallel city called Cittàgazze, where she teams up with Will Parry—who gains possession of a blade capable of slicing doorways between worlds.",
+                "summary": "Lyra crosses into an eerie parallel city called Cittàgazze, where she teams up with Will Parry—who gains possession of a blade capable of slicing doorways between worlds.",
+                "quote": "",
+                "pages": 350,
+          "visible": true
         },
         {
-          id: "gr-2026-06",
-          title: "Foundryside",
-          author: "Robert Jackson Bennett",
-          series: "The Founders Trilogy #1",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 5,
-          note: "Heist-driven fantasy built around 'scriving'—industrial magic that rewrites the rules of reality.",
-          quote: "",
-          paletteId: "terracotta",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1520460880l/37173847._SY475_.jpg"
+                "id": "book-06",
+                "title": "Foundryside",
+                "author": "Robert Jackson Bennett",
+                "series": "The Founders Trilogy #1",
+                "genre": "Epic Fantasy",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1520460880l/37173847._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#3b2238",
+                "backAccent": "#e29a6b",
+                "note": "Thief Sancia Grado steals a small talking key from a heavily guarded merchant warehouse, stumbling into a magical-industrial heist that could rewrite the rules of reality.",
+                "summary": "Thief Sancia Grado steals a small talking key from a heavily guarded merchant warehouse, stumbling into a magical-industrial heist that could rewrite the rules of reality.",
+                "quote": "",
+                "pages": 503,
+          "visible": true
         },
         {
-          id: "gr-2026-05",
-          title: "Shorefall",
-          author: "Robert Jackson Bennett",
-          series: "The Founders Trilogy #2",
-          genre: "Epic Fantasy",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 5,
-          note: "Escalates the scriving revolution in Tevanne as a godlike ancient threat awakens.",
-          quote: "",
-          paletteId: "midnight",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654469125l/45309582._SY475_.jpg"
+                "id": "book-05",
+                "title": "Shorefall",
+                "author": "Robert Jackson Bennett",
+                "series": "The Founders Trilogy #2",
+                "genre": "Epic Fantasy",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654469125l/45309582._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#1c3f4d",
+                "backAccent": "#dfb163",
+                "note": "With scriving tech poised to reshape civilization, Sancia and her crew race to stop an ancient, godlike intelligence from resurrecting and reshaping humanity in its image.",
+                "summary": "With scriving tech poised to reshape civilization, Sancia and her crew race to stop an ancient, godlike intelligence from resurrecting and reshaping humanity in its image.",
+                "quote": "",
+                "pages": 456,
+          "visible": true
         },
         {
-          id: "gr-2026-04",
-          title: "The Inevitable",
-          author: "Kevin Kelly",
-          series: "",
-          genre: "Nonfiction / Tech",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 0,
-          note: "Explores 12 long-term technological forces—from becoming and cognifying to tracking and filtering—shaping the future.",
-          quote: "",
-          paletteId: "charcoal",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1465305885l/28114110._SY475_.jpg"
+                "id": "book-04",
+                "title": "The Inevitable",
+                "author": "Kevin Kelly",
+                "series": "",
+                "genre": "Nonfiction / Tech",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 0,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1465305885l/28114110._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#252729",
+                "backAccent": "#eaac48",
+                "note": "Kevin Kelly maps twelve relentless technological forces—from AI and tracking to remixing and sharing—showing how they're steadily transforming how we live and work over the coming decades.",
+                "summary": "Kevin Kelly maps twelve relentless technological forces—from AI and tracking to remixing and sharing—showing how they're steadily transforming how we live and work over the coming decades.",
+                "quote": "",
+                "pages": 328,
+          "visible": true
         },
         {
-          id: "gr-2026-03",
-          title: "The Tainted Cup",
-          author: "Robert Jackson Bennett",
-          series: "Shadow of the Leviathan #1",
-          genre: "Fantasy Mystery",
-          finishedMonth: "2026-05",
-          finishedDate: "May 3, 2026",
-          rating: 3,
-          note: "Introduces eccentric detective Ana Dolabra and her enhanced apprentice Din inside a walled empire besieged by leviathans.",
-          quote: "",
-          paletteId: "moss",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689089215l/150249463._SY475_.jpg"
+                "id": "book-03",
+                "title": "The Tainted Cup",
+                "author": "Robert Jackson Bennett",
+                "series": "Shadow of the Leviathan #1",
+                "genre": "Fantasy Mystery",
+                "dateFinished": "May 3, 2026",
+                "finishedMonth": "2026-05",
+                "rating": 3,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689089215l/150249463._SY475_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#14382f",
+                "backAccent": "#8fd1b5",
+                "note": "A Holmes-and-Watson-style mystery set in a leviathan-threatened biopunk empire, where an eccentric detective and her sharp-memoried apprentice investigate a gruesome botanical murder.",
+                "summary": "A Holmes-and-Watson-style mystery set in a leviathan-threatened biopunk empire, where an eccentric detective and her sharp-memoried apprentice investigate a gruesome botanical murder.",
+                "quote": "",
+                "pages": 406,
+          "visible": true
         },
         {
-          id: "gr-2026-02",
-          title: "The Eyes & the Impossible",
-          author: "Dave Eggers",
-          series: "",
-          genre: "Family Read-Aloud",
-          finishedMonth: "2026-04",
-          finishedDate: "Apr 9, 2026",
-          rating: 5,
-          note: "A joyful Golden Gate Park adventure narrated by Johannes, a fast-running free dog serving as 'the Eyes.'",
-          quote: "",
-          paletteId: "sage",
-          coverUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677904479l/74873614._SX318_.jpg"
+                "id": "book-02",
+                "title": "The Eyes & the Impossible",
+                "author": "Dave Eggers",
+                "series": "",
+                "genre": "Family Read-Aloud",
+                "dateFinished": "Apr 9, 2026",
+                "finishedMonth": "2026-04",
+                "rating": 5,
+                "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677904479l/74873614._SX318_.jpg",
+                "coverFallbackUrl": "",
+                "backColor": "#1a4534",
+                "backAccent": "#f0cb72",
+                "note": "Johannes, an impossibly fast free dog living in a vast urban park, is tasked with being its secret observer—until his curiosity pulls him into a daring plan to free the bison.",
+                "summary": "Johannes, an impossibly fast free dog living in a vast urban park, is tasked with being its secret observer—until his curiosity pulls him into a daring plan to free the bison.",
+                "quote": "",
+                "pages": 249,
+          "visible": true
         },
         {
-          id: "gr-2026-01",
-          title: "Dungeon Crawler Carl",
-          author: "Matt Dinniman",
-          series: "Dungeon Crawler Carl #1",
-          genre: "LitRPG / Sci-Fantasy",
-          finishedMonth: "2026-04",
-          finishedDate: "Apr 8, 2026",
-          rating: 5,
-          note: "Where the binge began—Carl and his ex-girlfriend's show cat Princess Donut enter a televised alien dungeon.",
-          quote: "",
-          paletteId: "oxblood",
-          coverUrl: "https://images.penguinrandomhouse.com/cover/9780593820247",
-          coverFallbackUrl: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715780755l/211721806._SY475_.jpg"
+                "id": "book-01",
+                "title": "Dungeon Crawler Carl",
+                "author": "Matt Dinniman",
+                "series": "Dungeon Crawler Carl #1",
+                "genre": "LitRPG / Sci-Fantasy",
+                "dateFinished": "Apr 8, 2026",
+                "finishedMonth": "2026-04",
+                "rating": 5,
+                "coverUrl": "https://images.penguinrandomhouse.com/cover/9780593820247",
+                "coverFallbackUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715780755l/211721806._SY475_.jpg",
+                "backColor": "#0d0f12",
+                "backAccent": "#ff4da6",
+                "note": "When aliens flatten Earth and turn its ruins into an intergalactic dungeon crawler reality show, ex-Coast Guard vet Carl and his ex-girlfriend's sentient cat, Princess Donut, fight to survive.",
+                "summary": "When aliens flatten Earth and turn its ruins into an intergalactic dungeon crawler reality show, ex-Coast Guard vet Carl and his ex-girlfriend's sentient cat, Princess Donut, fight to survive.",
+                "quote": "",
+                "pages": 464,
+          "visible": true
+        },
+        {
+                "id": "book-20",
+                "title": "The Calamity Club",
+                "author": "Kathryn Stockett",
+                "series": "",
+                "genre": "Historical Fiction",
+                "dateFinished": "Dec 19, 2026",
+                "finishedMonth": "2026-12",
+                "rating": 0,
+                "coverUrl": "https://images.penguinrandomhouse.com/cover/9781954118812",
+                "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781954118812-L.jpg?default=false",
+                "backColor": "#3f2820",
+                "backAccent": "#e6b877",
+                "note": "Set in 1933 Oxford, Mississippi, Kathryn Stockett's novel follows an eleven-year-old orphan and an unlikely circle of women who band together against small-town hypocrisy during the Great Depression.",
+                "summary": "Set in 1933 Oxford, Mississippi, Kathryn Stockett's novel follows an eleven-year-old orphan and an unlikely circle of women who band together against small-town hypocrisy during the Great Depression.",
+                "quote": "",
+                "pages": 656,
+          "visible": true
+        },
+        {
+                "id": "book-21",
+                "title": "Annihilation",
+                "author": "Jeff VanderMeer",
+                "series": "Southern Reach #1",
+                "genre": "Sci-Fi / Weird Fiction",
+                "dateFinished": "Dec 19, 2026",
+                "finishedMonth": "2026-12",
+                "rating": 0,
+                "coverUrl": "https://covers.openlibrary.org/b/isbn/9781250824042-L.jpg?default=false",
+                "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780374104092-L.jpg?default=false",
+                "backColor": "#163029",
+                "backAccent": "#7ee0b3",
+                "note": "Four scientists enter the quarantined coastal wilderness of Area X on the twelfth expedition, uncovering a bizarre subterranean tower and ecological anomalies that begin rewriting the team from within.",
+                "summary": "Four scientists enter the quarantined coastal wilderness of Area X on the twelfth expedition, uncovering a bizarre subterranean tower and ecological anomalies that begin rewriting the team from within.",
+                "quote": "",
+                "pages": 195,
+          "visible": true
         }
-      ];
+];
 
-      const GENRE_FILTERS = [
-        "All",
-        "Epic Fantasy",
-        "Fantasy Mystery",
-        "Sci-Fi / LitRPG",
-        "Family Read-Aloud",
-        "Literary",
-        "Nonfiction"
-      ];
-
-      /* Curated primary cover colors & crisp 1-2 sentence summaries for all 19 pre-loaded 2026 books */
+      const DCC_IDS = new Set(["book-01", "book-14", "book-17", "book-18"]);
       const SEED_BACK_META = {
-        "gr-2026-19": {
+        "book-19": {
           backColor: "#1b3d33",
           backAccent: "#e8c47a",
           summary: "In a sunlit forest home of quirky robots, a human named Victor accidentally repairs a lethal android and drags his found family into a rescue mission across the City of Electric Dreams."
         },
-        "gr-2026-18": {
+        "book-18": {
           backColor: "#0b0e12",
           backAccent: "#2ae6ff",
           summary: "Carl and Princess Donut drop into the sprawling Bubble floor, where each themed dome hides escalating traps, bizarre factions, and a deadly race to prevent a system-wide catastrophe."
         },
-        "gr-2026-17": {
+        "book-17": {
           backColor: "#0c0e10",
           backAccent: "#d9f029",
           summary: "Trapped inside a labyrinthine subterranean train network, Carl receives a banned cookbook written by past crawlers—giving him a ruthless edge against the dungeon's showrunners."
         },
-        "gr-2026-16": {
+        "book-16": {
           backColor: "#192c46",
           backAccent: "#e3b868",
           summary: "Picking up right after The Will of the Many, Vis faces the brutal political fallout of the Catenan Republic while juggling fractured identities and forces far older than the empire."
         },
-        "gr-2026-15": {
+        "book-15": {
           backColor: "#173c46",
           backAccent: "#7ed3d6",
           summary: "Investigator Ana Dolabra and her enhanced assistant Dinios travel to a remote, heavily guarded canton to untangle a string of impossible deaths threatening the Empire's biopunk economy."
         },
-        "gr-2026-14": {
+        "book-14": {
           backColor: "#0c0e11",
           backAccent: "#ff7a29",
           summary: "Forced deeper into the alien-run dungeon game show, Carl and Princess Donut battle a city overrun by monsters, rigged sponsors, and a ticking apocalypse clock."
         },
-        "gr-2026-13": {
+        "book-13": {
           backColor: "#541e22",
           backAccent: "#e6bc6a",
           summary: "A fugitive royal orphan infiltrates the Catenan Republic's elite academy, uncovering dangerous secrets inside an empire fueled by literally siphoning the strength and will of its citizens."
         },
-        "gr-2026-12": {
+        "book-12": {
           backColor: "#e5dac2",
           backAccent: "#a34926",
           summary: "Ten-year-old Opal adopts a scruffy stray dog in a grocery store, and together they gradually stitch together an unlikely circle of lonely neighbors in a small Florida town."
         },
-        "gr-2026-11": {
+        "book-11": {
           backColor: "#20365e",
           backAccent: "#ecc978",
           summary: "A tiny mouse with oversized ears breaks the rules by falling in love with music, stories, and a princess—setting off a fairy-tale rescue through a dark castle dungeon."
         },
-        "gr-2026-10": {
+        "book-10": {
           backColor: "#4c2419",
           backAccent: "#efb86c",
           summary: "A sharp, moving reimagining of Adventures of Huckleberry Finn told from Jim's perspective as he flees slavery down the Mississippi River to reunite with his wife and daughter."
         },
-        "gr-2026-09": {
+        "book-09": {
           backColor: "#17383e",
           backAccent: "#9ad2d4",
           summary: "Piranesi lives a quiet, meticulous life cataloguing an infinite labyrinth of classical halls filled with statues and indoor tides—until new clues shatter everything he thinks he knows."
         },
-        "gr-2026-08": {
+        "book-08": {
           backColor: "#6b4514",
           backAccent: "#f5cf74",
           summary: "Lyra and Will are swept toward the climax of the war against the Authority, risking everything across parallel worlds to free the dead and protect the mysterious power of Dust."
         },
-        "gr-2026-07": {
+        "book-07": {
           backColor: "#183448",
           backAccent: "#8ac4e2",
           summary: "Lyra crosses into an eerie parallel city called Cittàgazze, where she teams up with Will Parry—who gains possession of a blade capable of slicing doorways between worlds."
         },
-        "gr-2026-06": {
+        "book-06": {
           backColor: "#3b2238",
           backAccent: "#e29a6b",
           summary: "Thief Sancia Grado steals a small talking key from a heavily guarded merchant warehouse, stumbling into a magical-industrial heist that could rewrite the rules of reality."
         },
-        "gr-2026-05": {
+        "book-05": {
           backColor: "#1c3f4d",
           backAccent: "#dfb163",
           summary: "With scriving tech poised to reshape civilization, Sancia and her crew race to stop an ancient, godlike intelligence from resurrecting and reshaping humanity in its image."
         },
-        "gr-2026-04": {
+        "book-04": {
           backColor: "#252729",
           backAccent: "#eaac48",
           summary: "Kevin Kelly maps twelve relentless technological forces—from AI and tracking to remixing and sharing—showing how they're steadily transforming how we live and work over the coming decades."
         },
-        "gr-2026-03": {
+        "book-03": {
           backColor: "#14382f",
           backAccent: "#8fd1b5",
           summary: "A Holmes-and-Watson-style mystery set in a leviathan-threatened biopunk empire, where an eccentric detective and her sharp-memoried apprentice investigate a gruesome botanical murder."
         },
-        "gr-2026-02": {
+        "book-02": {
           backColor: "#1a4534",
           backAccent: "#f0cb72",
           summary: "Johannes, an impossibly fast free dog living in a vast urban park, is tasked with being its secret observer—until his curiosity pulls him into a daring plan to free the bison."
         },
-        "gr-2026-01": {
+        "book-01": {
           backColor: "#0d0f12",
           backAccent: "#ff4da6",
           summary: "When aliens flatten Earth and turn its ruins into an intergalactic dungeon crawler reality show, ex-Coast Guard vet Carl and his ex-girlfriend's sentient cat, Princess Donut, fight to survive."
@@ -2809,6 +3465,7 @@
             const isDcc = DCC_IDS.has(seed.id);
             const meta = SEED_BACK_META[seed.id] || {};
             if (!next.summary && meta.summary) next.summary = meta.summary;
+            if (!next.pages && seed.pages) next.pages = seed.pages;
             if (!next.backColor && meta.backColor) next.backColor = meta.backColor;
             if (!next.backAccent && meta.backAccent) next.backAccent = meta.backAccent;
             if (forceDcc && isDcc) {
@@ -2827,42 +3484,277 @@
         });
       }
 
+      function loadDismissedIds() {
+        try {
+          const raw = localStorage.getItem(DISMISSED_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr.filter(Boolean).map(String));
+          }
+        } catch (_) {}
+        return new Set();
+      }
+
+      function saveDismissedIds(set) {
+        try {
+          localStorage.setItem(DISMISSED_KEY, JSON.stringify(Array.from(set)));
+        } catch (_) {}
+      }
+
+      function parseCsvRfc4180(text) {
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+        const cleanText = String(text || "").replace(/^\uFEFF/, "");
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          const next = cleanText[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ",") {
+              row.push(field);
+              field = "";
+            } else if (ch === "\r" && next === "\n") {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = "";
+              i++;
+            } else if (ch === "\n" || ch === "\r") {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = "";
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        return rows.filter(r => r.some(cell => String(cell).trim() !== ""));
+      }
+
+            function parseVisibleValue(val) {
+        const s = String(val == null ? "" : val).trim().toLowerCase();
+        if (s === "" ) return true;
+        if (s === "false" || s === "0" || s === "no" || s === "off") return false;
+        return true;
+      }
+
+      function mapSheetRowsToBooks(rows) {
+        if (!Array.isArray(rows) || rows.length < 2) return [];
+        const headers = rows[0].map(h => String(h || "").trim().toLowerCase());
+        const idxOf = (name) => headers.indexOf(name);
+        const get = (r, name) => {
+          const i = idxOf(name);
+          return i >= 0 && i < r.length ? String(r[i] || "").trim() : "";
+        };
+
+        const out = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const title = get(r, "title");
+          if (!title) continue;
+          const id = get(r, "id") || `book-row-${i}`;
+          const ratingRaw = parseInt(get(r, "rating"), 10);
+          const pagesRaw = parseInt(get(r, "pages").replace(/,/g, ""), 10);
+          const noteText = get(r, "note");
+          out.push(applyTitleCoverOverrides({
+            id,
+            title,
+            author: get(r, "author"),
+            series: get(r, "series"),
+            genre: get(r, "genre"),
+            dateFinished: get(r, "date_finished"),
+            finishedMonth: get(r, "finished_month"),
+            rating: Number.isFinite(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5 ? ratingRaw : 0,
+            coverUrl: get(r, "cover_url"),
+            coverFallbackUrl: get(r, "cover_fallback_url"),
+            backColor: get(r, "bg_color"),
+            backAccent: get(r, "accent_color"),
+            note: noteText,
+            summary: noteText,
+            quote: "",
+            pages: Number.isFinite(pagesRaw) && pagesRaw > 0 ? pagesRaw : 0,
+            visible: parseVisibleValue(get(r, "visible"))
+          }));
+        }
+        return out;
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
       function loadBooks() {
+        const dismissed = loadDismissedIds();
+        const filterDismissed = (list) => list.filter(b => b && b.id && !dismissed.has(b.id));
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
+            if (Array.isArray(parsed) && parsed.length > 0) {
               const clean = parsed.filter(b => b && typeof b === "object" && (b.title || b.id));
-              return mergeSeedCovers(clean, false);
+              return filterDismissed(mergeSeedCovers(clean, false));
             }
           }
           for (const key of LEGACY_STORAGE_KEYS) {
             const legacyRaw = localStorage.getItem(key);
             if (legacyRaw) {
               const legacyParsed = JSON.parse(legacyRaw);
-              if (Array.isArray(legacyParsed)) {
+              if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
                 const cleanLegacy = legacyParsed.filter(b => b && typeof b === "object" && (b.title || b.id));
                 const migrated = mergeSeedCovers(cleanLegacy, true);
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (_) {}
-                return migrated;
+                return filterDismissed(migrated);
               }
             }
           }
-        } catch (e) { /* ignore storage errors */ }
-        return mergeSeedCovers(SEED_BOOKS.map(b => ({ ...b })), true);
+        } catch (_) {}
+        return filterDismissed(mergeSeedCovers(SEED_BOOKS.map(b => ({ ...b })), true));
       }
 
       function saveBooks() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.books));
-        } catch (e) { /* ignore quota or sandbox errors */ }
+        } catch (_) {}
+      }
+
+      /* Gesture-only haptics (Android vibrate + iOS Safari 17.4+/18+ switch label) */
+      function triggerHaptic(ms = 8) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (_) {}
+        try {
+          const lbl = document.getElementById("hapticLabel");
+          if (lbl) lbl.click();
+        } catch (_) {}
+      }
+
+      /* Bounded async cover preloader + decode() for upcoming stack cards */
+      const PRELOAD_MAX = 48;
+      const preloadedCovers = new Map();
+      function preloadUpcomingCovers(list, startIndex) {
+        if (!Array.isArray(list) || list.length === 0) return;
+        const schedule = typeof requestIdleCallback === "function"
+          ? (fn) => requestIdleCallback(fn, { timeout: 600 })
+          : (fn) => setTimeout(fn, 120);
+        schedule(() => {
+          const count = Math.min(6, list.length);
+          for (let offset = 0; offset < count; offset++) {
+            const b = list[(startIndex + offset) % list.length];
+            const url = b && b.coverUrl;
+            if (!url || preloadedCovers.has(url)) continue;
+            if (preloadedCovers.size >= PRELOAD_MAX) {
+              const oldestKey = preloadedCovers.keys().next().value;
+              preloadedCovers.delete(oldestKey);
+            }
+            try {
+              const img = new Image();
+              img.referrerPolicy = "no-referrer";
+              img.decoding = "async";
+              img.src = url;
+              preloadedCovers.set(url, img);
+              if (typeof img.decode === "function") {
+                img.decode().catch(() => {});
+              }
+            } catch (_) {}
+          }
+        });
+      }
+
+      let sheetSyncInFlight = false;
+      async function syncFromSheet() {
+        if (sheetSyncInFlight) return;
+        sheetSyncInFlight = true;
+        try {
+          const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+          if (!res.ok) return;
+          const csvText = await res.text();
+          const parsedRows = parseCsvRfc4180(csvText);
+          const remoteBooks = mapSheetRowsToBooks(parsedRows);
+          if (remoteBooks.length === 0) return;
+
+          const dismissed = loadDismissedIds();
+          const activeRemote = remoteBooks.filter(b => b.visible !== false && !dismissed.has(b.id));
+
+          const prevSig = JSON.stringify(state.books.map(b => [b.id, b.title, b.author, b.rating, b.coverUrl, b.note, b.backColor, b.pages || 0, b.visible !== false]));
+          const nextSig = JSON.stringify(activeRemote.map(b => [b.id, b.title, b.author, b.rating, b.coverUrl, b.note, b.backColor, b.pages || 0, b.visible !== false]));
+          if (prevSig === nextSig) return;
+
+          const prevTopId = (getStackBooks()[state.currentIndex] || {}).id;
+          state.books = activeRemote;
+          state.stackOrderIds = syncStackOrder(state.books, state.stackOrderIds);
+          saveBooks();
+
+          const newStack = getStackBooks();
+          const keepIdx = prevTopId ? newStack.findIndex(b => b.id === prevTopId) : -1;
+          state.currentIndex = keepIdx >= 0 ? keepIdx : 0;
+          const activeTop = document.querySelector(".deck-card.is-top");
+          if (state.viewMode !== "stack" || (!state.isFlipped && !(activeTop && activeTop.dataset.flipping === "1"))) {
+            renderAll();
+          }
+        } catch (_) {
+          // Offline or blocked: silently keep cached/snapshot books
+        } finally {
+          sheetSyncInFlight = false;
+        }
+      }
+
+      function syncStackOrder(books, existingIds) {
+        const bookSet = new Set(books.map(b => b.id));
+        const kept = Array.isArray(existingIds) ? existingIds.filter(id => bookSet.has(id)) : [];
+        const keptSet = new Set(kept);
+        const added = books.filter(b => !keptSet.has(b.id)).map(b => b.id);
+        return kept.concat(shuffleArray(added));
+      }
+
+      function getStackBooks() {
+        const filtered = getFilteredBooks();
+        if (!Array.isArray(state.stackOrderIds) || state.stackOrderIds.length === 0) {
+          state.stackOrderIds = shuffleArray(state.books.map(b => b.id));
+        }
+        const byId = new Map(filtered.map(b => [b.id, b]));
+        const ordered = [];
+        for (const id of state.stackOrderIds) {
+          if (byId.has(id)) {
+            ordered.push(byId.get(id));
+            byId.delete(id);
+          }
+        }
+        byId.forEach(b => ordered.push(b));
+        return ordered;
       }
 
       function loadTheme() {
         try {
           const t = localStorage.getItem(THEME_KEY);
           if (t === "cream" || t === "dark") return t;
+        } catch (e) { /* ignore */ }
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+            return "cream";
+          }
         } catch (e) { /* ignore */ }
         return "dark";
       }
@@ -2871,6 +3763,20 @@
         try {
           localStorage.setItem(THEME_KEY, theme);
         } catch (e) { /* ignore */ }
+      }
+
+      function syncThemeUi() {
+        const isLight = state.theme === "cream";
+        const sun = document.getElementById("themeIconSun");
+        const moon = document.getElementById("themeIconMoon");
+        const btn = document.getElementById("themeToggleBtn");
+        if (sun) sun.classList.toggle("hidden", isLight);
+        if (moon) moon.classList.toggle("hidden", !isLight);
+        if (btn) btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f6f4ef" : "#151412");
+        const metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (metaStatus) metaStatus.setAttribute("content", isLight ? "default" : "black-translucent");
       }
 
       /* Helpers */
@@ -2909,6 +3815,7 @@
       function getFilteredBooks() {
         const q = state.searchQuery.trim().toLowerCase();
         return state.books.filter(book => {
+          if (book && book.visible === false) return false;
           if (!matchesGenre(book, state.activeGenre)) return false;
           if (!q) return true;
           const hay = [book.title, book.author, book.series, book.genre, book.note, book.quote, book.finishedDate, book.finishedMonth]
@@ -3041,6 +3948,7 @@
 
       function renderHeader() {
         document.documentElement.setAttribute("data-theme", state.theme);
+        syncThemeUi();
       }
 
       function renderGenreStrip() {
@@ -3094,27 +4002,70 @@
         `;
       }
 
-      /* Stack Layer Geometry Helper */
-      function getDeckDepthStyle(depth) {
-        const rot = depth === 0 ? 0 : (depth % 2 === 1 ? 3.2 * depth : -2.6 * depth);
-        const tx = depth === 0 ? 0 : (depth % 2 === 1 ? depth * 9 : -depth * 7);
-        const ty = depth * 7;
-        const scale = 1 - depth * 0.048;
-        const opacity = depth === 3 ? 0.45 : (1 - depth * 0.14);
+      /* Stack Layer Geometry Helper (fanned deck with randomized left/right promotion) */
+      function getDeckPose(depth, side) {
+        if (depth === 0) {
+          return {
+            transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)",
+            opacity: "1"
+          };
+        }
+        if (depth === 1) {
+          if (side === "right") {
+            return {
+              transform: "translate3d(22px, 14px, 0) rotate(6deg) scale(0.93)",
+              opacity: "0.86"
+            };
+          }
+          return {
+            transform: "translate3d(-22px, 10px, 0) rotate(-6deg) scale(0.96)",
+            opacity: "0.94"
+          };
+        }
+        if (depth === 2) {
+          if (side === "right") {
+            return {
+              transform: "translate3d(22px, 14px, 0) rotate(6deg) scale(0.93)",
+              opacity: "0.86"
+            };
+          }
+          return {
+            transform: "translate3d(-22px, 10px, 0) rotate(-6deg) scale(0.96)",
+            opacity: "0.94"
+          };
+        }
         return {
-          transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${scale})`,
-          opacity: String(opacity)
+          transform: "translate3d(0, 18px, 0) rotate(0deg) scale(0.89)",
+          opacity: "0.45"
         };
       }
 
-      function createDeckCardElement(book, depth, isTop, isFlipped) {
-        const ds = getDeckDepthStyle(depth);
+      function pickNextPeekSide(prev) {
+        // Truly randomized left vs right promotion without strictly alternating
+        return Math.random() < 0.5 ? "left" : "right";
+      }
+
+      function getSideForDepth(depth) {
+        const d1Side = state.peekSide === "right" ? "right" : "left";
+        const d2Side = d1Side === "left" ? "right" : "left";
+        if (depth === 0) return "center";
+        if (depth === 1) return d1Side;
+        if (depth === 2) return d2Side;
+        return "center";
+      }
+
+      function createDeckCardElement(book, depth, isTop, isFlipped, side) {
+        const resolvedSide = side || getSideForDepth(depth);
+        const ds = getDeckPose(depth, resolvedSide);
         const article = document.createElement("article");
         article.className = `deck-card${isTop ? " is-top" : ""}`;
         article.dataset.depth = String(depth);
+        article.dataset.side = resolvedSide;
         article.dataset.bookId = book.id;
+        article.dataset.glideSeq = "0";
         article.style.transform = ds.transform;
         article.style.opacity = ds.opacity;
+        article.style.zIndex = String(10 - depth);
         article.innerHTML = `
           <div class="card-flip-inner${isTop && isFlipped ? " is-swapped" : ""}">
             <div class="card-face card-front">
@@ -3126,93 +4077,117 @@
         return article;
       }
 
-      function updateStackReadout(_count) {
-        // Bottom toolbar intentionally removed for a minimal full-viewport stack.
-      }
+      function updateStackReadout(_count) {}
 
       /* Render Stack View */
       function renderStack(list) {
         const stage = document.getElementById("stackStage");
-        const count = list.length;
-        if (count === 0) return;
+        const stackList = getStackBooks();
+        const count = stackList.length;
+        if (!stage || count === 0) return;
 
+        if (!state.peekSide) state.peekSide = pickNextPeekSide();
         if (state.currentIndex >= count) state.currentIndex = 0;
         if (state.currentIndex < 0) state.currentIndex = count - 1;
 
-        const maxLayers = Math.min(4, count);
+        const maxLayers = Math.min(3, count);
         const frag = document.createDocumentFragment();
         for (let depth = maxLayers - 1; depth >= 0; depth--) {
           const idx = (state.currentIndex + depth) % count;
-          const book = list[idx];
+          const book = stackList[idx];
           const isTop = depth === 0;
-          frag.appendChild(createDeckCardElement(book, depth, isTop, isTop && state.isFlipped));
+          frag.appendChild(createDeckCardElement(book, depth, isTop, isTop && state.isFlipped, getSideForDepth(depth)));
         }
         stage.innerHTML = "";
         stage.appendChild(frag);
 
-        const topBook = list[state.currentIndex];
+        const topBook = stackList[state.currentIndex];
         updateStackReadout(count);
         attachTopCardInteractions(stage.querySelector(".deck-card.is-top"), topBook);
+        preloadUpcomingCovers(stackList, state.currentIndex);
       }
 
-      /* Smooth Zero-Lockout Stack Step Forward */
-      function advanceStackImmediate(list, dir) {
+      /* Smooth Zero-Lockout Stack Step Forward (DOM reuse + forced reflow + glideSeq) */
+      function advanceStackImmediate(_list, dir) {
         const stage = document.getElementById("stackStage");
-        const count = list.length;
+        const stackList = getStackBooks();
+        const count = stackList.length;
         if (!stage || count <= 1) return;
 
         clearPendingFlip();
         state.isFlipped = false;
-        const maxLayers = Math.min(4, count);
+        const maxLayers = Math.min(3, count);
 
         if (dir === "next") {
           state.currentIndex = (state.currentIndex + 1) % count;
 
-          // Remove previous top card (already detached to flyingLayer)
+          // Remove outgoing top card (already detached to flyingLayer)
           const oldTop = stage.querySelector('.deck-card[data-depth="0"]');
           if (oldTop) oldTop.remove();
 
-          // Promote remaining cards in-place so CSS glides them forward smoothly (~140ms)
+          // Randomize peek side for the new depth-1 card
+          state.peekSide = pickNextPeekSide(state.peekSide);
+
+          // Force reflow before updating depth/side so surviving cards glide smoothly
+          void stage.offsetWidth;
+
           const remaining = Array.from(stage.querySelectorAll(".deck-card"))
             .sort((a, b) => Number(a.dataset.depth) - Number(b.dataset.depth));
 
           remaining.forEach((el) => {
             const newDepth = Math.max(0, Number(el.dataset.depth) - 1);
+            const newSide = newDepth === 0 ? "center" : getSideForDepth(newDepth);
+            const ds = getDeckPose(newDepth, newSide);
+            const seq = String((parseInt(el.dataset.glideSeq || "0", 10) || 0) + 1);
             el.dataset.depth = String(newDepth);
-            const ds = getDeckDepthStyle(newDepth);
+            el.dataset.side = newSide;
+            el.dataset.glideSeq = seq;
+            el.style.zIndex = String(10 - newDepth);
+            el.classList.add("gliding");
             el.style.transform = ds.transform;
             el.style.opacity = ds.opacity;
+            setTimeout(() => {
+              if (el.dataset.glideSeq === seq) el.classList.remove("gliding");
+            }, 370);
           });
 
-          // Ensure new top card is immediately interactive, with back face & swipe hint
           let newTop = remaining.find((el) => el.dataset.depth === "0");
-          const topBook = list[state.currentIndex];
+          const topBook = stackList[state.currentIndex];
           if (newTop) {
             newTop.classList.add("is-top");
             const inner = newTop.querySelector(".card-flip-inner");
-            const front = newTop.querySelector(".card-front");
             if (inner && !inner.querySelector(".card-back")) {
               inner.insertAdjacentHTML("beforeend", renderCardBackHtml(topBook));
             }
             attachTopCardInteractions(newTop, topBook);
           } else {
-            newTop = createDeckCardElement(topBook, 0, true, false);
+            newTop = createDeckCardElement(topBook, 0, true, false, "center");
             stage.appendChild(newTop);
             attachTopCardInteractions(newTop, topBook);
           }
 
-          // Append the new back card entering cleanly from behind
           if (count >= maxLayers) {
             const backDepth = maxLayers - 1;
             const backIdx = (state.currentIndex + backDepth) % count;
-            const backCard = createDeckCardElement(list[backIdx], backDepth, false, false);
+            const backSide = getSideForDepth(backDepth);
+            const backCard = createDeckCardElement(stackList[backIdx], backDepth, false, false, backSide);
+            backCard.style.opacity = "0";
+            backCard.style.transform = "translate3d(0, 18px, 0) scale(0.88)";
             stage.insertBefore(backCard, stage.firstChild);
+            void backCard.offsetWidth;
+            const targetPose = getDeckPose(backDepth, backSide);
+            backCard.classList.add("gliding");
+            backCard.style.transform = targetPose.transform;
+            backCard.style.opacity = targetPose.opacity;
+            setTimeout(() => backCard.classList.remove("gliding"), 370);
           }
 
           updateStackReadout(count);
+          preloadUpcomingCovers(stackList, state.currentIndex);
         } else {
           state.currentIndex = (state.currentIndex - 1 + count) % count;
-          renderStack(list);
+          state.peekSide = pickNextPeekSide(state.peekSide);
+          renderStack(stackList);
           const newTop = stage.querySelector(".deck-card.is-top");
           if (newTop) {
             newTop.style.transition = "none";
@@ -3312,7 +4287,8 @@
           samples = [];
           recordSample(e.clientX, e.clientY);
           pointerId = e.pointerId;
-          card.classList.remove("spring-back");
+          cancelIntro();
+          card.classList.remove("spring-back", "gliding", "intro-deal");
           card.classList.add("dragging");
           try { card.setPointerCapture(pointerId); } catch (_) {}
         };
@@ -3339,6 +4315,7 @@
 
           if (!moved) {
             card.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+            triggerHaptic(8);
             toggleFlip();
             return;
           }
@@ -3350,30 +4327,37 @@
           const flickSpeedThreshold = 0.42; // px/ms responsive flick
           const distanceThreshold = 128;    // px in any direction
 
-          const isGravityDrop = e.type !== "pointercancel" && (dy > gravityDropDist || vy > gravityDropVy);
-          const isFlick = e.type !== "pointercancel" && (speed >= flickSpeedThreshold || dist >= distanceThreshold);
+          const isUpSwipe = e.type !== "pointercancel" && (dy < -62 || (vy < -0.32 && dy < -20));
+          const isGravityDrop = e.type !== "pointercancel" && !isUpSwipe && (dy > gravityDropDist || vy > gravityDropVy);
+          const isFlick = e.type !== "pointercancel" && (isUpSwipe || speed >= flickSpeedThreshold || dist >= distanceThreshold);
 
           if (isGravityDrop && (!isFlick || vy >= Math.abs(vx) * 0.45)) {
+            triggerHaptic(12);
             runPhysicsThrow(card, dx, dy, currentRot, vx, vy, "drop");
           } else if (isFlick) {
+            triggerHaptic(12);
             let ux = 0, uy = -1;
-            if (speed >= 0.20) {
+            if (speed >= 0.18) {
               ux = vx / speed;
               uy = vy / speed;
             } else if (dist > 1) {
               ux = dx / dist;
               uy = dy / dist;
             }
-            const launchSpeed = Math.max(speed * 1.18, 1.48);
+            if (isUpSwipe && uy > -0.45) {
+              const norm = Math.hypot(dx || 0, Math.min(-1, dy));
+              ux = (dx || 0) / norm;
+              uy = Math.min(-1, dy) / norm;
+            }
+            const launchSpeed = Math.max(speed * 1.18, 1.55);
             runPhysicsThrow(card, dx, dy, currentRot, ux * launchSpeed, uy * launchSpeed, "flick");
           } else {
-            // Snappy spring-back (~180ms) for gentle sideways/upward releases
             card.classList.add("spring-back");
             card.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
             springTimer = setTimeout(() => {
               card.classList.remove("spring-back");
               springTimer = null;
-            }, 200);
+            }, 270);
           }
         };
 
@@ -3531,8 +4515,10 @@
       }
 
       let flipResetTimer = null;
+      let flipSeq = 0;
 
       function clearPendingFlip() {
+        flipSeq++;
         if (flipResetTimer !== null) {
           clearTimeout(flipResetTimer);
           flipResetTimer = null;
@@ -3543,7 +4529,7 @@
         }
       }
 
-      function toggleFlip(force) {
+      function toggleFlip(force, onDone) {
         const topCard = document.querySelector(".deck-card.is-top");
         if (!topCard) {
           state.isFlipped = typeof force === "boolean" ? force : !state.isFlipped;
@@ -3560,11 +4546,12 @@
           return;
         }
 
+        const mySeq = ++flipSeq;
         topCard.dataset.flipping = "1";
         let finished = false;
 
         const finishFlip = () => {
-          if (finished) return;
+          if (finished || mySeq !== flipSeq) return;
           finished = true;
           inner.removeEventListener("transitionend", onEnd);
           if (flipResetTimer !== null) {
@@ -3582,6 +4569,7 @@
           void inner.offsetWidth; // commit instant zero-jump swap
           inner.classList.remove("no-transition");
           delete topCard.dataset.flipping;
+          if (typeof onDone === "function") onDone();
         };
 
         const onEnd = (e) => {
@@ -3591,7 +4579,7 @@
         };
 
         inner.addEventListener("transitionend", onEnd);
-        flipResetTimer = setTimeout(finishFlip, 650);
+        flipResetTimer = setTimeout(finishFlip, 720);
         topCard.classList.add("flipped");
       }
 
@@ -3638,7 +4626,11 @@
         }, 120);
 
         setTimeout(() => {
+          const dismissed = loadDismissedIds();
+          dismissed.add(bookId);
+          saveDismissedIds(dismissed);
           state.books = state.books.filter(b => b.id !== bookId);
+          state.stackOrderIds = (state.stackOrderIds || []).filter(id => id !== bookId);
           state.isFlipped = false;
           const filtered = getFilteredBooks();
           if (state.currentIndex >= filtered.length) {
@@ -3651,8 +4643,14 @@
             undoLabel: "Undo",
             duration: 5000,
             onUndo: () => {
+              const d = loadDismissedIds();
+              d.delete(bookId);
+              saveDismissedIds(d);
               const insertAt = Math.min(origIdx, state.books.length);
               state.books.splice(insertAt, 0, removedBook);
+              if (Array.isArray(state.stackOrderIds) && !state.stackOrderIds.includes(bookId)) {
+                state.stackOrderIds.unshift(bookId);
+              }
               saveBooks();
               renderAll();
               showToast(`Restored ${removedBook.title}`);
@@ -3817,6 +4815,143 @@
         });
       }
 
+      /* Deterministic pseudo-random hash so each book's spot in the floor pile stays natural & consistent */
+      function hashString(str) {
+        let h = 2166136261;
+        const s = String(str || "");
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function renderMinimalBookSvg(idx, total, cloth, pageTone, borderColor) {
+        const W = 280;
+        const H = 56;
+        // Preserve the clean 3/4 perspective slope transitioning top -> bottom
+        const t = total > 1 ? idx / (total - 1) : 0.5;
+        const lift = Math.round((1 - t) * 5.5 - t * 1.5);
+        const rightDrop = Math.round((1 - t) * 4.5 - t * 3.5);
+
+        const ridgeX = 194; // ~69% crisp flat spine for titles, ~31% angled fore-edge page block
+        const leftTopY = Math.max(4, 9 - lift * 0.25);
+        const midTopY = Math.max(2, 9 - lift);
+        const rightTopY = Math.max(4, 10.5 + rightDrop);
+
+        const botBase = H - 7;
+        const leftBotY = Math.min(H - 3, botBase - lift * 0.15);
+        const midBotY = Math.min(H - 2, botBase - lift * 0.65);
+        const rightBotY = Math.min(H - 3, botBase + rightDrop * 0.55);
+
+        const boardPath = `
+          M 12 ${leftTopY}
+          L ${ridgeX} ${midTopY}
+          L ${W - 8} ${rightTopY}
+          Q ${W - 5} ${rightTopY + 2.5} ${W - 8} ${rightTopY + 5}
+          L ${ridgeX + 7} ${midTopY + 5.5}
+          Q ${ridgeX + 1.5} ${(midTopY + midBotY) * 0.5} ${ridgeX + 7} ${midBotY - 5.5}
+          L ${W - 8} ${rightBotY - 5}
+          Q ${W - 5} ${rightBotY - 2.5} ${W - 8} ${rightBotY}
+          L ${ridgeX} ${midBotY}
+          L 12 ${leftBotY}
+          Q 4.5 ${(leftTopY + leftBotY) * 0.5} 12 ${leftTopY}
+          Z
+        `;
+
+        const pagePath = `
+          M ${ridgeX + 6.5} ${midTopY + 5.2}
+          L ${W - 10} ${rightTopY + 4.8}
+          Q ${W - 14} ${(rightTopY + rightBotY) * 0.5} ${W - 10} ${rightBotY - 4.8}
+          L ${ridgeX + 6.5} ${midBotY - 5.2}
+          Q ${ridgeX + 1} ${(midTopY + midBotY) * 0.5} ${ridgeX + 6.5} ${midTopY + 5.2}
+          Z
+        `;
+
+        // Two ultra-light subtle horizontal page hairlines
+        const ly1 = midTopY + 6 + (midBotY - midTopY - 12) * 0.36;
+        const ry1 = rightTopY + 5.5 + (rightBotY - rightTopY - 11) * 0.36;
+        const ly2 = midTopY + 6 + (midBotY - midTopY - 12) * 0.66;
+        const ry2 = rightTopY + 5.5 + (rightBotY - rightTopY - 11) * 0.66;
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+            <path d="${boardPath}" fill="${cloth}" stroke="${borderColor}" stroke-width="1"/>
+            <path d="${pagePath}" fill="${pageTone}"/>
+            <line x1="${ridgeX + 11}" y1="${ly1.toFixed(1)}" x2="${W - 15}" y2="${ry1.toFixed(1)}" stroke="#1c1915" stroke-width="0.75" opacity="0.22"/>
+            <line x1="${ridgeX + 11}" y1="${ly2.toFixed(1)}" x2="${W - 15}" y2="${ry2.toFixed(1)}" stroke="#1c1915" stroke-width="0.75" opacity="0.22"/>
+          </svg>
+        `;
+      }
+
+      function renderPile(list) {
+        const pileView = document.getElementById("pileView");
+        if (!pileView) return;
+        const total = list.length;
+        const isCream = state.theme === "cream";
+        const pageTone = isCream ? "#eae5db" : "#f2efe9";
+        const borderColor = isCream ? "rgba(24,22,19,0.12)" : "rgba(255,255,255,0.14)";
+
+        const spinesHtml = list.map((book, idx) => {
+          const seed = hashString(book.id + ":" + book.title);
+          const pal = getPalette(book.paletteId);
+          const bgFallback = (pal.bg.match(/#[0-9a-fA-F]{6}/) || ["#242629"])[0];
+          const cloth = book.backColor || bgFallback;
+          const isLightSpine = getLuminance(cloth) > 0.44;
+          const ink = isLightSpine ? "#191612" : "#f4eee4";
+
+          const pageCount = Number(book.pages) > 0 ? Number(book.pages) : 320;
+          // Proportional heights based on real page count (22px thin -> 44px chunky)
+          const heightPx = Math.round(Math.max(22, Math.min(44, 15 + (pageCount / 736) * 29)));
+          const widthPct = 86 + (seed % 11);                // 86%..96% clean mobile fit
+          const offsetX = (((seed >> 8) % 13) - 6);         // -6px..+6px subtle stagger
+          const rotDeg = ((((seed >> 14) % 15) - 7) / 10);  // -0.7deg..+0.7deg gentle angle
+          const delayMs = Math.min(280, (total - 1 - idx) * 12);
+          const zIndex = total - idx;
+
+          // Match vertical optical center to each book's 3/4 perspective lift
+          const t = total > 1 ? idx / (total - 1) : 0.5;
+          const lift = (1 - t) * 5.5 - t * 1.5;
+          const titleY = (-lift * 0.25).toFixed(1);
+          const titleFs = heightPx <= 24 ? "10.5px" : (heightPx >= 36 ? "12.5px" : "11.5px");
+          const label = `${book.title}${book.author ? " — " + book.author : ""} (${pageCount}p)`;
+
+          return `
+            <button type="button"
+                    class="pile-book-btn"
+                    data-pile-idx="${idx}"
+                    aria-label="${escapeHtml(label)}"
+                    title="${escapeHtml(label)}"
+                    style="--book-w:${widthPct}%; --book-h:${heightPx}px; --book-x:${offsetX}px; --book-r:${rotDeg}deg; --book-delay:${delayMs}ms; --spine-ink:${ink}; --title-y:${titleY}px; --title-fs:${titleFs}; z-index:${zIndex};">
+              ${renderMinimalBookSvg(idx, total, cloth, pageTone, borderColor)}
+              <span class="pile-book-title">${escapeHtml(book.title)}</span>
+            </button>
+          `;
+        }).join("");
+
+        pileView.innerHTML = `
+          <div class="pile-stage">
+            ${spinesHtml}
+            <div class="pile-floor-shadow" aria-hidden="true"></div>
+          </div>
+        `;
+
+        pileView.querySelectorAll("[data-pile-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            cancelIntro();
+            triggerHaptic(8);
+            const idx = Number(btn.dataset.pileIdx);
+            const targetBook = Number.isFinite(idx) ? list[idx] : null;
+            const stackList = getStackBooks();
+            const stackIdx = targetBook ? stackList.findIndex(b => b.id === targetBook.id) : -1;
+            state.currentIndex = stackIdx >= 0 ? stackIdx : 0;
+            state.isFlipped = false;
+            state.viewMode = "stack";
+            renderAll();
+          });
+        });
+      }
+
       function renderAll() {
         renderHeader();
         renderGenreStrip();
@@ -3835,14 +4970,16 @@
         const stackView = document.getElementById("stackView");
         const gridView = document.getElementById("gridView");
         const listView = document.getElementById("listView");
+        const pileView = document.getElementById("pileView");
         const emptyState = document.getElementById("emptyState");
 
         stackView.classList.add("hidden");
         gridView.classList.add("hidden");
         listView.classList.add("hidden");
+        if (pileView) pileView.classList.add("hidden");
         emptyState.classList.add("hidden");
         const browseToolbar = document.getElementById("browseToolbar");
-        if (browseToolbar) browseToolbar.classList.toggle("hidden", state.viewMode === "stack");
+        if (browseToolbar) browseToolbar.classList.toggle("hidden", state.viewMode === "stack" || state.viewMode === "pile");
 
         if (list.length === 0) {
           emptyState.classList.remove("hidden");
@@ -3855,6 +4992,11 @@
         } else if (state.viewMode === "grid") {
           gridView.classList.remove("hidden");
           renderGrid(list);
+        } else if (state.viewMode === "pile") {
+          if (pileView) {
+            pileView.classList.remove("hidden");
+            renderPile(list);
+          }
         } else {
           listView.classList.remove("hidden");
           renderList(list);
@@ -4040,8 +5182,8 @@
       function openResetConfirm() {
         state.confirmMode = "reset";
         state.pendingDeleteId = null;
-        document.getElementById("confirmTitle").textContent = "Reset to 2026 Goodreads list?";
-        document.getElementById("confirmDesc").textContent = "This restores the 19 pre-loaded 2026 books from your Goodreads completion emails and clears custom edits or additions.";
+        document.getElementById("confirmTitle").textContent = "Reset to 2026 Reading Stack list?";
+        document.getElementById("confirmDesc").textContent = "This restores the 19 pre-loaded 2026 books from your Reading Stack completion emails and clears custom edits or additions.";
         document.getElementById("confirmOkBtn").textContent = "Reset Stack";
         document.getElementById("confirmBackdrop").classList.add("open");
       }
@@ -4068,430 +5210,148 @@
           state.currentIndex = 0;
           state.isFlipped = false;
           saveBooks();
-          showToast("Restored 19 Goodreads books");
+          showToast("Restored 19 Reading Stack books");
         }
         closeConfirm();
         renderAll();
       }
 
       /* Wire Global Events */
+      let introSeq = 0;
+      let introTimers = [];
+      let introActive = false;
+
+      function cancelIntro() {
+        if (!introActive) return;
+        introActive = false;
+        introSeq++;
+        introTimers.forEach(t => clearTimeout(t));
+        introTimers = [];
+        document.querySelectorAll(".deck-card.intro-deal").forEach(el => el.classList.remove("intro-deal"));
+      }
+
+      function scheduleIntro(fn, delay, mySeq) {
+        const id = setTimeout(() => {
+          if (mySeq !== introSeq) return;
+          fn();
+        }, delay);
+        introTimers.push(id);
+      }
+
+      function runIntroChoreography() {
+        const dotNav = document.getElementById("dotNav");
+        const centerDotBtn = document.getElementById("centerDotBtn");
+        const setDock = (open) => {
+          if (!dotNav || !centerDotBtn) return;
+          dotNav.classList.toggle("is-open", open);
+          centerDotBtn.setAttribute("aria-expanded", String(open));
+        };
+
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const mySeq = ++introSeq;
+        introActive = true;
+
+        // 1. Toolbar starts expanded
+        setDock(true);
+
+        if (prefersReduced || state.viewMode !== "stack") {
+          scheduleIntro(() => {
+            setDock(false);
+            introActive = false;
+          }, 1050, mySeq);
+          return;
+        }
+
+        // 2. Deal-in top 3 cards into upright + randomized left/right peeks
+        const stage = document.getElementById("stackStage");
+        const cards = stage ? Array.from(stage.querySelectorAll(".deck-card")) : [];
+        cards.forEach((c) => {
+          c.style.transition = "none";
+          c.style.opacity = "0";
+          c.style.transform = "translate3d(0, 38px, 0) scale(0.92)";
+        });
+        if (stage) void stage.offsetWidth;
+        cards.forEach((c, idx) => {
+          const depth = Number(c.dataset.depth);
+          const side = c.dataset.side || getSideForDepth(depth);
+          const pose = getDeckPose(depth, side);
+          const stagger = (cards.length - 1 - idx) * 70;
+          scheduleIntro(() => {
+            c.style.transition = "";
+            c.classList.add("intro-deal");
+            c.style.transform = pose.transform;
+            c.style.opacity = pose.opacity;
+            scheduleIntro(() => c.classList.remove("intro-deal"), 480, mySeq);
+          }, stagger, mySeq);
+        });
+
+        // 3. After settle (~760ms), flip top card forward to back-face note (620ms)
+        scheduleIntro(() => {
+          toggleFlip(true, () => {
+            if (mySeq !== introSeq) return;
+            // 4. +500ms after first flip finishes, flip forward again to front face (620ms)
+            scheduleIntro(() => {
+              toggleFlip(false, () => {
+                if (mySeq !== introSeq) return;
+                // 5. +500ms after second flip finishes, auto-collapse toolbar into Kelly green dot
+                scheduleIntro(() => {
+                  setDock(false);
+                  introActive = false;
+                }, 500, mySeq);
+              });
+            }, 500, mySeq);
+          });
+        }, 760, mySeq);
+      }
+
       function initEvents() {
         const dotNav = document.getElementById("dotNav");
         const centerDotBtn = document.getElementById("centerDotBtn");
-        if (dotNav && centerDotBtn) {
+        if (centerDotBtn && dotNav) {
           centerDotBtn.addEventListener("click", () => {
-            const isOpen = dotNav.classList.toggle("is-open");
-            centerDotBtn.setAttribute("aria-expanded", String(isOpen));
-          });
-        }
-        const quickAddBackdrop = document.getElementById("quickAddBackdrop");
-        const quickAddResults = document.getElementById("quickAddResults");
-        const quickAddForm = document.getElementById("quickAddForm");
-        const quickAddInput = document.getElementById("quickAddInput");
-        const quickAddSubmit = document.getElementById("quickAddSubmit");
-        const quickAddArrowIcon = document.getElementById("quickAddArrowIcon");
-        const quickAddSpinner = document.getElementById("quickAddSpinner");
-
-        let isQuickAdding = false;
-        let quickSearchTimer = null;
-        let quickSearchSeq = 0;
-        let quickSearchCandidates = [];
-
-        function setQuickAddLoading(loading) {
-          isQuickAdding = loading;
-          quickAddSubmit.disabled = loading;
-          quickAddArrowIcon.classList.toggle("hidden", loading);
-          quickAddSpinner.classList.toggle("hidden", !loading);
-        }
-
-        function hideQuickResults() {
-          if (!quickAddResults) return;
-          quickAddResults.classList.add("hidden");
-          quickAddResults.innerHTML = "";
-        }
-
-        function openQuickAdd() {
-          if (!quickAddBackdrop || !quickAddInput) return;
-          quickAddBackdrop.classList.add("open");
-          quickAddInput.value = "";
-          quickSearchCandidates = [];
-          hideQuickResults();
-          setQuickAddLoading(false);
-          // Focus synchronously in the tap gesture so mobile keyboards pop right up
-          quickAddInput.focus();
-          setTimeout(() => quickAddInput.focus(), 40);
-        }
-
-        function closeQuickAdd() {
-          if (!quickAddBackdrop) return;
-          if (quickSearchTimer) { clearTimeout(quickSearchTimer); quickSearchTimer = null; }
-          quickSearchSeq++;
-          quickAddBackdrop.classList.remove("open");
-          hideQuickResults();
-          if (quickAddInput) quickAddInput.blur();
-          setQuickAddLoading(false);
-        }
-
-        function parseBookQuery(raw) {
-          const cleaned = String(raw || "").trim().replace(/\s+/g, " ");
-          if (!cleaned) return { raw: "", title: "", author: "" };
-
-          // Match "Title by Author" (case-insensitive)
-          const byMatch = cleaned.match(/^(.+?)\s+by\s+(.+)$/i);
-          if (byMatch) {
-            return {
-              raw: cleaned,
-              title: byMatch[1].trim(),
-              author: byMatch[2].trim()
-            };
-          }
-
-          // Match "Title - Author" or "Title — Author"
-          const dashMatch = cleaned.match(/^(.+?)\s+[-–—]\s+(.+)$/);
-          if (dashMatch) {
-            return {
-              raw: cleaned,
-              title: dashMatch[1].trim(),
-              author: dashMatch[2].trim()
-            };
-          }
-
-          return { raw: cleaned, title: cleaned, author: "" };
-        }
-
-        function normalizeGoogleCoverUrl(url) {
-          if (!url) return "";
-          return String(url)
-            .replace(/^http:\/\//i, "https://")
-            .replace(/&edge=curl/gi, "")
-            .replace(/zoom=1\b/i, "zoom=2");
-        }
-
-        function trimToShortSummary(text) {
-          if (!text) return "";
-          const clean = String(text)
-            .replace(/<[^>]+>/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
-          const sentences = clean.match(/[^.!?]+[.!?]+/g);
-          if (sentences && sentences.length > 0) {
-            return sentences.slice(0, 2).join(" ").trim();
-          }
-          return clean.length > 210 ? clean.slice(0, 207).trim() + "…" : clean;
-        }
-
-        function normalizeAuthorForMatch(a) {
-          return String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-        }
-
-        async function searchGoogleBooks(parsed) {
-          const urls = [];
-          if (parsed.author) {
-            const qStructured = `intitle:${parsed.title} inauthor:${parsed.author}`;
-            urls.push(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(qStructured)}&maxResults=6`);
-            urls.push(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(`${parsed.title} ${parsed.author}`)}&maxResults=6`);
-          } else {
-            urls.push(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(parsed.raw)}&maxResults=6`);
-          }
-
-          for (const url of urls) {
-            try {
-              const res = await fetch(url);
-              if (!res.ok) continue;
-              const data = await res.json();
-              const items = Array.isArray(data.items) ? data.items : [];
-              if (items.length === 0) continue;
-              return items.map((item) => {
-                const info = item.volumeInfo || {};
-                const img = info.imageLinks || {};
-                const rawThumb = img.thumbnail || img.smallThumbnail || "";
-                const authors = Array.isArray(info.authors) ? info.authors.join(", ") : "";
-                const cats = Array.isArray(info.categories) && info.categories[0] ? info.categories[0] : "Book";
-                return {
-                  key: `gb-${item.id}`,
-                  title: info.title || "",
-                  author: authors,
-                  genre: cats,
-                  coverUrl: normalizeGoogleCoverUrl(rawThumb),
-                  summary: info.description ? trimToShortSummary(info.description) : "",
-                  olWorkKey: "",
-                  source: "google"
-                };
-              }).filter(b => b.title);
-            } catch (_) {}
-          }
-          return [];
-        }
-
-        async function searchOpenLibrary(parsed) {
-          const urls = [];
-          if (parsed.author) {
-            urls.push(`https://openlibrary.org/search.json?title=${encodeURIComponent(parsed.title)}&author=${encodeURIComponent(parsed.author)}&limit=6`);
-            urls.push(`https://openlibrary.org/search.json?q=${encodeURIComponent(`${parsed.title} ${parsed.author}`)}&limit=6`);
-          } else {
-            urls.push(`https://openlibrary.org/search.json?q=${encodeURIComponent(parsed.raw)}&limit=6`);
-          }
-
-          for (const url of urls) {
-            try {
-              const res = await fetch(url);
-              if (!res.ok) continue;
-              const data = await res.json();
-              const docs = Array.isArray(data.docs) ? data.docs : [];
-              if (docs.length === 0) continue;
-              return docs.map((doc) => {
-                const coverUrl = doc.cover_i
-                  ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg?default=false`
-                  : (Array.isArray(doc.isbn) && doc.isbn[0]
-                      ? `https://covers.openlibrary.org/b/isbn/${doc.isbn[0]}-L.jpg?default=false`
-                      : "");
-                return {
-                  key: `ol-${doc.key || doc.title}`,
-                  title: doc.title || "",
-                  author: Array.isArray(doc.author_name) ? doc.author_name.slice(0, 2).join(", ") : "",
-                  genre: "Book",
-                  coverUrl,
-                  summary: "",
-                  olWorkKey: doc.key || "",
-                  source: "openlibrary"
-                };
-              }).filter(b => b.title);
-            } catch (_) {}
-          }
-          return [];
-        }
-
-        async function searchRealBooks(rawQuery) {
-          const parsed = parseBookQuery(rawQuery);
-          if (!parsed.title) return [];
-
-          let results = await searchGoogleBooks(parsed);
-          if (results.length < 2) {
-            const olResults = await searchOpenLibrary(parsed);
-            const seen = new Set(results.map(b => `${normalizeTitle(b.title)}|${normalizeAuthorForMatch(b.author)}`));
-            for (const cand of olResults) {
-              const sig = `${normalizeTitle(cand.title)}|${normalizeAuthorForMatch(cand.author)}`;
-              if (!seen.has(sig)) {
-                seen.add(sig);
-                results.push(cand);
-              }
-            }
-          }
-
-          // Prefer candidates with covers and author match when parsed
-          const normAuthorTarget = normalizeAuthorForMatch(parsed.author);
-          const normTitleTarget = normalizeTitle(parsed.title);
-          results.sort((a, b) => {
-            let sa = 0, sb = 0;
-            if (normalizeTitle(a.title) === normTitleTarget) sa += 4;
-            if (normalizeTitle(b.title) === normTitleTarget) sb += 4;
-            if (normAuthorTarget && normalizeAuthorForMatch(a.author).includes(normAuthorTarget)) sa += 5;
-            if (normAuthorTarget && normalizeAuthorForMatch(b.author).includes(normAuthorTarget)) sb += 5;
-            if (a.coverUrl) sa += 2;
-            if (b.coverUrl) sb += 2;
-            if (a.summary) sa += 1;
-            if (b.summary) sb += 1;
-            return sb - sa;
-          });
-
-          return results.slice(0, 5);
-        }
-
-        async function enrichBookSummary(book) {
-          if (book.summary) return book.summary;
-          if (book.olWorkKey) {
-            try {
-              const res = await fetch(`https://openlibrary.org${book.olWorkKey}.json`);
-              if (res.ok) {
-                const work = await res.json();
-                const rawDesc = typeof work.description === "string"
-                  ? work.description
-                  : (work.description && typeof work.description.value === "string" ? work.description.value : "");
-                if (rawDesc) return trimToShortSummary(rawDesc);
-              }
-            } catch (_) {}
-          }
-          try {
-            const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(book.title)}`);
-            if (wikiRes.ok) {
-              const wiki = await wikiRes.json();
-              if (wiki && wiki.extract && wiki.type !== "disambiguation") {
-                return trimToShortSummary(wiki.extract);
-              }
-            }
-          } catch (_) {}
-          return book.author ? `${book.title} by ${book.author}.` : `${book.title}.`;
-        }
-
-        function renderQuickResults(candidates, statusText) {
-          if (!quickAddResults) return;
-          if (statusText) {
-            quickAddResults.innerHTML = `<div class="qa-status-msg">${escapeHtml(statusText)}</div>`;
-            quickAddResults.classList.remove("hidden");
-            return;
-          }
-          if (!candidates || candidates.length === 0) {
-            hideQuickResults();
-            return;
-          }
-          quickAddResults.innerHTML = candidates.map((b, i) => {
-            const initials = (b.title || "B").trim().charAt(0).toUpperCase();
-            const thumbHtml = b.coverUrl
-              ? `<img class="qa-result-thumb" src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy" />`
-              : `<div class="qa-result-thumb">${escapeHtml(initials)}</div>`;
-            return `
-              <button type="button" class="qa-result-row" data-qa-idx="${i}" role="option">
-                ${thumbHtml}
-                <div class="qa-result-meta">
-                  <div class="qa-result-title">${escapeHtml(b.title)}</div>
-                  <div class="qa-result-author">${escapeHtml(b.author || "Unknown author")}</div>
-                </div>
-              </button>
-            `;
-          }).join("");
-          quickAddResults.classList.remove("hidden");
-
-          quickAddResults.querySelectorAll("[data-qa-idx]").forEach(btn => {
-            btn.addEventListener("click", () => {
-              const idx = Number(btn.dataset.qaIdx);
-              const picked = candidates[idx];
-              if (picked) addSelectedBook(picked);
-            });
+            cancelIntro();
+            triggerHaptic(6);
+            const open = dotNav.classList.toggle("is-open");
+            centerDotBtn.setAttribute("aria-expanded", String(open));
           });
         }
 
-        async function addSelectedBook(cand) {
-          if (!cand || isQuickAdding) return;
-          setQuickAddLoading(true);
-          if (quickSearchTimer) { clearTimeout(quickSearchTimer); quickSearchTimer = null; }
-          quickSearchSeq++;
-
-          const now = new Date();
-          const finishedMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-          const finishedDate = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-          const summary = await enrichBookSummary(cand);
-          const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-
-          const newBook = {
-            id: `custom-${Date.now()}`,
-            title: cand.title,
-            author: cand.author || "",
-            series: "",
-            genre: cand.genre || "Book",
-            finishedMonth,
-            finishedDate,
-            rating: 0,
-            note: "",
-            summary,
-            quote: "",
-            paletteId: pal.id,
-            coverUrl: cand.coverUrl || "",
-            backColor: "#14532d",
-            backAccent: "#58d682"
-          };
-
-          state.books.unshift(applyTitleCoverOverrides(newBook));
-          state.currentIndex = 0;
-          state.isFlipped = false;
-          state.searchQuery = "";
-          state.activeGenre = "All";
-          state.viewMode = "stack";
-          saveBooks();
-
-          closeQuickAdd();
-          if (dotNav && centerDotBtn) {
-            dotNav.classList.remove("is-open");
-            centerDotBtn.setAttribute("aria-expanded", "false");
-          }
-          document.querySelectorAll(".seg-btn").forEach(b => {
-            const active = b.dataset.view === "stack";
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-
-          renderAll();
-          showToast(`Added "${newBook.title}"`);
-
-          if (newBook.coverUrl) {
-            extractDominantColorFromUrl(newBook.coverUrl, (hex) => {
-              newBook.backColor = hex;
-              saveBooks();
-              const backEl = document.querySelector(`.card-back[data-back-book-id="${newBook.id}"]`);
-              if (backEl) backEl.setAttribute("style", getBackThemeVars(newBook));
-            });
-          }
-        }
-
-        document.getElementById("addBookBtn").addEventListener("click", openQuickAdd);
-
-        if (quickAddBackdrop) {
-          quickAddBackdrop.addEventListener("click", (e) => {
-            if (e.target === quickAddBackdrop && !isQuickAdding) closeQuickAdd();
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener("click", () => {
+            cancelIntro();
+            triggerHaptic(6);
+            state.theme = state.theme === "cream" ? "dark" : "cream";
+            document.documentElement.setAttribute("data-theme", state.theme);
+            saveTheme(state.theme);
+            syncThemeUi();
           });
         }
+        syncThemeUi();
 
-        if (quickAddInput) {
-          quickAddInput.addEventListener("input", () => {
-            const q = (quickAddInput.value || "").trim();
-            if (quickSearchTimer) { clearTimeout(quickSearchTimer); quickSearchTimer = null; }
-            if (q.length < 2) {
-              quickSearchSeq++;
-              quickSearchCandidates = [];
-              hideQuickResults();
-              return;
-            }
-            const mySeq = ++quickSearchSeq;
-            quickSearchTimer = setTimeout(async () => {
-              setQuickAddLoading(true);
-              const hits = await searchRealBooks(q);
-              if (mySeq !== quickSearchSeq) return;
-              setQuickAddLoading(false);
-              quickSearchCandidates = hits;
-              if (hits.length === 0) {
-                renderQuickResults([], "Couldn't find that book — try another title or author");
-              } else {
-                renderQuickResults(hits);
-              }
-            }, 250);
-          });
-        }
-
-        if (quickAddForm) {
-          quickAddForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            if (isQuickAdding) return;
-            const query = (quickAddInput.value || "").trim();
-            if (!query) return;
-
-            if (quickSearchTimer) { clearTimeout(quickSearchTimer); quickSearchTimer = null; }
-            if (quickSearchCandidates.length > 0) {
-              await addSelectedBook(quickSearchCandidates[0]);
-              return;
-            }
-
-            setQuickAddLoading(true);
-            const mySeq = ++quickSearchSeq;
-            const hits = await searchRealBooks(query);
-            if (mySeq !== quickSearchSeq) return;
-            setQuickAddLoading(false);
-            quickSearchCandidates = hits;
-            if (hits.length > 0) {
-              await addSelectedBook(hits[0]);
+        const searchToggleBtn = document.getElementById("searchToggleBtn");
+        const browseToolbar = document.getElementById("browseToolbar");
+        const searchInput = document.getElementById("searchInput");
+        if (searchToggleBtn && browseToolbar && searchInput) {
+          searchToggleBtn.addEventListener("click", () => {
+            cancelIntro();
+            triggerHaptic(6);
+            if (state.viewMode === "stack" || state.viewMode === "pile") {
+              state.viewMode = "grid";
+              state.isFlipped = false;
+              renderAll();
+              browseToolbar.classList.remove("hidden");
+              setTimeout(() => searchInput.focus(), 60);
             } else {
-              renderQuickResults([], "Couldn't find that book — try another title or author");
+              const hidden = browseToolbar.classList.toggle("hidden");
+              if (!hidden) setTimeout(() => searchInput.focus(), 60);
             }
           });
         }
 
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && quickAddBackdrop && quickAddBackdrop.classList.contains("open") && !isQuickAdding) {
-            closeQuickAdd();
-          }
-        });
         document.getElementById("drawerCloseBtn").addEventListener("click", closeBookDrawer);
         document.getElementById("drawerCancelBtn").addEventListener("click", closeBookDrawer);
         document.getElementById("bookForm").addEventListener("submit", handleSaveBook);
-
         document.getElementById("bookDrawerBackdrop").addEventListener("click", (e) => {
           if (e.target.id === "bookDrawerBackdrop") closeBookDrawer();
         });
@@ -4502,42 +5362,47 @@
           if (e.target.id === "confirmBackdrop") closeConfirm();
         });
 
-
-        // View switcher
         document.querySelectorAll(".seg-btn").forEach(btn => {
           btn.addEventListener("click", () => {
+            cancelIntro();
+            triggerHaptic(6);
             state.viewMode = btn.dataset.view;
             state.isFlipped = false;
             renderAll();
           });
         });
 
-        // Search
-        const searchInput = document.getElementById("searchInput");
-        searchInput.addEventListener("input", () => {
-          state.searchQuery = searchInput.value;
-          state.currentIndex = 0;
-          state.isFlipped = false;
-          renderAll();
-        });
+        if (searchInput) {
+          searchInput.addEventListener("input", () => {
+            state.searchQuery = searchInput.value;
+            state.currentIndex = 0;
+            state.isFlipped = false;
+            renderAll();
+          });
+        }
 
-        document.getElementById("searchClear").addEventListener("click", () => {
-          searchInput.value = "";
-          state.searchQuery = "";
-          state.currentIndex = 0;
-          renderAll();
-          searchInput.focus();
-        });
+        const searchClear = document.getElementById("searchClear");
+        if (searchClear && searchInput) {
+          searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            state.searchQuery = "";
+            state.currentIndex = 0;
+            renderAll();
+            searchInput.focus();
+          });
+        }
 
-        document.getElementById("emptyResetBtn").addEventListener("click", () => {
-          state.activeGenre = "All";
-          state.searchQuery = "";
-          searchInput.value = "";
-          state.currentIndex = 0;
-          renderAll();
-        });
+        const emptyResetBtn = document.getElementById("emptyResetBtn");
+        if (emptyResetBtn && searchInput) {
+          emptyResetBtn.addEventListener("click", () => {
+            state.activeGenre = "All";
+            state.searchQuery = "";
+            searchInput.value = "";
+            state.currentIndex = 0;
+            renderAll();
+          });
+        }
 
-        // Form stars & live preview
         document.querySelectorAll("#fStarPicker .star-pick").forEach(btn => {
           btn.addEventListener("click", () => {
             const n = parseInt(btn.dataset.star, 10);
@@ -4547,105 +5412,52 @@
           });
         });
 
-        document.getElementById("clearStarBtn").addEventListener("click", () => {
-          state.formRating = 0;
-          renderFormStars();
-          updateMiniPreview();
-        });
-
-        ["fTitle", "fAuthor", "fSeries", "fGenre", "fMonth", "fCoverUrl"].forEach(id => {
-          document.getElementById(id).addEventListener("input", updateMiniPreview);
-        });
-
-        document.getElementById("fCoverFile").addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            state.formCoverData = String(reader.result || "");
-            document.getElementById("fCoverUrl").value = "";
+        const clearStarBtn = document.getElementById("clearStarBtn");
+        if (clearStarBtn) {
+          clearStarBtn.addEventListener("click", () => {
+            state.formRating = 0;
+            renderFormStars();
             updateMiniPreview();
-          };
-          reader.readAsDataURL(file);
-        });
-
-        document.getElementById("removeCoverImgBtn").addEventListener("click", () => {
-          state.formCoverData = "";
-          document.getElementById("fCoverUrl").value = "";
-          document.getElementById("fCoverFile").value = "";
-          const fs = document.getElementById("coverFetchStatus");
-          if (fs) { fs.textContent = ""; fs.className = "cover-fetch-status"; }
-          updateMiniPreview();
-        });
-
-        /* Auto-fetch real cover via Open Library when adding/editing a book */
-        let coverFetchTimer = null;
-        let lastFetchedQuery = "";
-        async function fetchOpenLibraryCover(manual) {
-          const title = document.getElementById("fTitle").value.trim();
-          const author = document.getElementById("fAuthor").value.trim();
-          const statusEl = document.getElementById("coverFetchStatus");
-          if (!title) {
-            if (manual) {
-              statusEl.textContent = "Enter a title first.";
-              statusEl.className = "cover-fetch-status err";
-            }
-            return;
-          }
-          // Don't overwrite uploaded image or manual URL unless user explicitly clicks Find Cover
-          if (!manual && (state.formCoverData || document.getElementById("fCoverUrl").value.trim())) return;
-
-          const qKey = (title + "|" + author).toLowerCase();
-          if (!manual && qKey === lastFetchedQuery) return;
-          lastFetchedQuery = qKey;
-
-          statusEl.textContent = "Searching Open Library for cover...";
-          statusEl.className = "cover-fetch-status";
-
-          try {
-            const params = new URLSearchParams({ title, limit: "3" });
-            if (author) params.set("author", author);
-            const res = await fetch(`https://openlibrary.org/search.json?${params.toString()}`);
-            if (!res.ok) throw new Error("lookup failed");
-            const data = await res.json();
-            const docs = Array.isArray(data.docs) ? data.docs : [];
-            const withCover = docs.find(d => d.cover_i);
-            const withIsbn = docs.find(d => Array.isArray(d.isbn) && d.isbn.length > 0);
-            let url = "";
-            if (withCover) {
-              url = `https://covers.openlibrary.org/b/id/${withCover.cover_i}-L.jpg?default=false`;
-            } else if (withIsbn) {
-              url = `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(withIsbn.isbn[0])}-L.jpg?default=false`;
-            }
-            if (!url) {
-              statusEl.textContent = "No cover found—using styled typographic cover.";
-              statusEl.className = "cover-fetch-status";
-              return;
-            }
-            state.formCoverData = "";
-            document.getElementById("fCoverUrl").value = url;
-            statusEl.textContent = "Found cover on Open Library.";
-            statusEl.className = "cover-fetch-status ok";
-            updateMiniPreview();
-          } catch (_) {
-            statusEl.textContent = "Couldn't reach Open Library—paste a URL or use the typographic cover.";
-            statusEl.className = "cover-fetch-status err";
-          }
+          });
         }
 
-        document.getElementById("fetchCoverBtn").addEventListener("click", () => fetchOpenLibraryCover(true));
-        ["fTitle", "fAuthor"].forEach(id => {
-          document.getElementById(id).addEventListener("input", () => {
-            clearTimeout(coverFetchTimer);
-            coverFetchTimer = setTimeout(() => fetchOpenLibraryCover(false), 900);
-          });
+        ["fTitle", "fAuthor", "fSeries", "fGenre", "fMonth", "fCoverUrl"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("input", updateMiniPreview);
         });
 
-        // Keyboard shortcuts
+        const fCoverFile = document.getElementById("fCoverFile");
+        if (fCoverFile) {
+          fCoverFile.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.formCoverData = String(reader.result || "");
+              document.getElementById("fCoverUrl").value = "";
+              updateMiniPreview();
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const removeCoverImgBtn = document.getElementById("removeCoverImgBtn");
+        if (removeCoverImgBtn) {
+          removeCoverImgBtn.addEventListener("click", () => {
+            state.formCoverData = "";
+            document.getElementById("fCoverUrl").value = "";
+            document.getElementById("fCoverFile").value = "";
+            const fs = document.getElementById("coverFetchStatus");
+            if (fs) { fs.textContent = ""; fs.className = "cover-fetch-status"; }
+            updateMiniPreview();
+          });
+        }
+
         document.addEventListener("keydown", (e) => {
           const drawerOpen = document.getElementById("bookDrawerBackdrop").classList.contains("open");
           const confirmOpen = document.getElementById("confirmBackdrop").classList.contains("open");
           if (e.key === "Escape") {
+            cancelIntro();
             if (confirmOpen) closeConfirm();
             else if (drawerOpen) closeBookDrawer();
             else if (state.isFlipped) toggleFlip(false);
@@ -4658,19 +5470,32 @@
 
           if (e.key === "ArrowRight") {
             e.preventDefault();
+            cancelIntro();
+            triggerHaptic(12);
             flickDeck("next");
           } else if (e.key === "ArrowLeft") {
             e.preventDefault();
+            cancelIntro();
+            triggerHaptic(12);
             flickDeck("prev");
           } else if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
+            cancelIntro();
+            triggerHaptic(8);
             toggleFlip();
           }
         });
       }
 
+      // Fresh randomized Stack order on every visit (Grid/List/Pile stay in logical order)
+      state.stackOrderIds = shuffleArray(state.books.map(b => b.id));
+      state.peekSide = pickNextPeekSide();
+
       initEvents();
       renderAll();
+      runIntroChoreography();
+      // Background Google Sheet sync (silent offline-safe fallback)
+      syncFromSheet();
     })();
   </script>
 </body>
