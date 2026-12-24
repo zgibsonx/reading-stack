@@ -238,6 +238,59 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
+    .tbr-toggle-btn {
+      width: auto !important;
+      padding: 0 11px !important;
+      gap: 5px;
+      border-radius: 999px !important;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .tbr-toggle-btn .tbr-label {
+      line-height: 1;
+    }
+
+    .tbr-toggle-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(30, 158, 73, 0.35);
+    }
+
+    .tbr-toggle-btn.is-active svg {
+      fill: currentColor;
+    }
+
+    @media (max-width: 480px) {
+      .tbr-toggle-btn {
+        padding: 0 8px !important;
+        gap: 3px;
+        font-size: 10px;
+      }
+      .tbr-toggle-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+      .dot-nav {
+        padding: 0 10px !important;
+      }
+      .dot-nav-wing {
+        gap: 0 !important;
+        padding: 3px !important;
+      }
+      .dot-icon-btn {
+        width: 34px !important;
+        height: 36px !important;
+      }
+      .center-dot-btn {
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
+
     .dot-icon-btn {
       width: 46px;
       height: 46px;
@@ -2656,6 +2709,10 @@
       </button>
 
       <div class="dot-nav-wing dot-nav-right">
+        <button class="dot-icon-btn tbr-toggle-btn" id="tbrToggleBtn" type="button" aria-pressed="false" aria-label="Switch to Want to Read (TBR)" title="Want to Read (TBR)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="tbr-label">TBR</span>
+        </button>
         <button class="dot-icon-btn" id="searchToggleBtn" type="button" aria-label="Search books" title="Search books">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -2803,6 +2860,999 @@
       ];
       const DISMISSED_KEY = "zach_2026_dismissed_v1";
       const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1e0foPDwGQi17PKa495clyBu-8gqLT5ud2a7AAbhAd0s/gviz/tq?tqx=out:csv&sheet=Books";
+      const TBR_STORAGE_KEY = "zach_2026_tbr_v1";
+      const TBR_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1e0foPDwGQi17PKa495clyBu-8gqLT5ud2a7AAbhAd0s/gviz/tq?tqx=out:csv&sheet=TBR";
+      const SEED_TBR = [
+        {
+          "id": "tbr-01",
+          "visible": true,
+          "title": "Milkiverse",
+          "author": "Kelly Murashige",
+          "series": "",
+          "genre": "Literary Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15253352-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781641298650-L.jpg?default=false",
+          "backColor": "#274d3f",
+          "accentColor": "#8ad6a9",
+          "note": "A poignant, inventive speculative journey through lives lived and unlived, exploring the quiet aches and unexpected joys of human connection.",
+          "quote": "",
+          "pages": 336,
+          "paletteId": "oxblood"
+        },
+        {
+          "id": "tbr-02",
+          "visible": true,
+          "title": "Song of Solomon",
+          "author": "Toni Morrison",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/9317262-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788440635877-L.jpg?default=false",
+          "backColor": "#152b4f",
+          "accentColor": "#c9d6e8",
+          "note": "Toni Morrison's sweeping classic follows Macon 'Milkman' Dead on a journey south to uncover his family's buried past, identity, and folklore.",
+          "quote": "",
+          "pages": 341,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "tbr-03",
+          "visible": true,
+          "title": "The Bridge Kingdom",
+          "author": "Danielle L. Jensen",
+          "series": "The Bridge Kingdom #1",
+          "genre": "Romantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10252382-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#122a2e",
+          "accentColor": "#5ab8b0",
+          "note": "Trained from childhood to destroy an enemy kingdom, princess Lara marries its ruthless king—only to question everything she was raised to believe.",
+          "quote": "",
+          "pages": 354,
+          "paletteId": "moss"
+        },
+        {
+          "id": "tbr-04",
+          "visible": true,
+          "title": "The Aeronaut's Windlass",
+          "author": "Jim Butcher",
+          "series": "The Cinder Spires #1",
+          "genre": "Steampunk Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8197336-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780451466808-L.jpg?default=false",
+          "backColor": "#2c2430",
+          "accentColor": "#c98bb9",
+          "note": "High above a misty, monster-filled surface, airship captains, etherealists, and talking cats race to stop an escalating war between towering spires.",
+          "quote": "",
+          "pages": 630,
+          "paletteId": "terracotta"
+        },
+        {
+          "id": "tbr-05",
+          "visible": true,
+          "title": "The Eye of the World",
+          "author": "Robert Jordan",
+          "series": "The Wheel of Time #1",
+          "genre": "Epic Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/980232-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9791028102586-L.jpg?default=false",
+          "backColor": "#1e2436",
+          "accentColor": "#d8a84a",
+          "note": "When monstrous Trollocs attack a quiet mountain village, three friends flee into a sprawling world where an ancient destiny—and the Dark One—awaits.",
+          "quote": "",
+          "pages": 782,
+          "paletteId": "slate"
+        },
+        {
+          "id": "tbr-06",
+          "visible": true,
+          "title": "Nexus",
+          "author": "Ramez Naam",
+          "series": "Nexus #1",
+          "genre": "Cyberpunk Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7261361-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780857662934-L.jpg?default=false",
+          "backColor": "#1b242a",
+          "accentColor": "#4db6ac",
+          "note": "An experimental nano-drug links human minds together, sparking a high-stakes race between young idealists and government agents who want it crushed.",
+          "quote": "",
+          "pages": 448,
+          "paletteId": "plum"
+        },
+        {
+          "id": "tbr-07",
+          "visible": true,
+          "title": "Exit Zero",
+          "author": "Marie-Helene Bertino",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://images-us.bookshop.org/ingram/9780374616472.jpg?height=600&v=v2",
+          "coverFallbackUrl": "",
+          "backColor": "#2d2a26",
+          "accentColor": "#d8b468",
+          "note": "A sharp, darkly funny novel following intertwined characters navigating longing, ambition, and modern reinvention on the edge of the Jersey Shore.",
+          "quote": "",
+          "pages": 208,
+          "paletteId": "amber"
+        },
+        {
+          "id": "tbr-08",
+          "visible": true,
+          "title": "American Gods",
+          "author": "Neil Gaiman",
+          "series": "",
+          "genre": "Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8494659-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781594970993-L.jpg?default=false",
+          "backColor": "#10283d",
+          "accentColor": "#74a9cf",
+          "note": "Fresh out of prison, Shadow Moon is hired as bodyguard to the mysterious Mr. Wednesday, plunging him into a hidden war between old gods and new.",
+          "quote": "",
+          "pages": 584,
+          "paletteId": "cobalt"
+        },
+        {
+          "id": "tbr-09",
+          "visible": true,
+          "title": "The Found and the Lost",
+          "author": "Ursula K. Le Guin",
+          "series": "",
+          "genre": "Sci-Fi & Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10105519-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781481451406-L.jpg?default=false",
+          "backColor": "#261f18",
+          "accentColor": "#d49b52",
+          "note": "A definitive collection of Ursula K. Le Guin's novellas spanning the Hainish Cycle, Earthsea, and beyond—intimate studies of culture, exile, and wonder.",
+          "quote": "",
+          "pages": 801,
+          "paletteId": "sage"
+        },
+        {
+          "id": "tbr-10",
+          "visible": true,
+          "title": "Mumbo Jumbo",
+          "author": "Ishmael Reed",
+          "series": "",
+          "genre": "Satirical Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/992726-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#2b1616",
+          "accentColor": "#e05a3a",
+          "note": "A dazzling, anarchic 1920s jazz-age satire following detective PaPa LaBas as a joyous cultural virus called Jes Grew sweeps across America.",
+          "quote": "",
+          "pages": 223,
+          "paletteId": "linen"
+        },
+        {
+          "id": "tbr-11",
+          "visible": true,
+          "title": "My Life in the Bush of Ghosts",
+          "author": "Amos Tutuola",
+          "series": "",
+          "genre": "Speculative Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7373991-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780571049691-L.jpg?default=false",
+          "backColor": "#161b26",
+          "accentColor": "#6ea8d9",
+          "note": "Fleeing slave traders as a child, a young boy wanders for decades through a surreal West African bush inhabited by unpredictable spirits and ghosts.",
+          "quote": "",
+          "pages": 174,
+          "paletteId": "charcoal"
+        },
+        {
+          "id": "tbr-12",
+          "visible": true,
+          "title": "Transcription",
+          "author": "Ben Lerner",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15252595-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#35281a",
+          "accentColor": "#c9a66b",
+          "note": "A man records interviews with his dying mentor, unraveling a tight knot of literary memory, political tension, and what we owe to the past.",
+          "quote": "",
+          "pages": 130,
+          "paletteId": "marine"
+        },
+        {
+          "id": "tbr-13",
+          "visible": true,
+          "title": "Famesick",
+          "author": "Lena Dunham",
+          "series": "",
+          "genre": "Memoir",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15213178-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#1f2b38",
+          "accentColor": "#e5989b",
+          "note": "A candid, darkly comic memoir reflecting on chronic illness, early fame, ambition, and learning to rebuild a life around love and acceptance.",
+          "quote": "",
+          "pages": 416,
+          "paletteId": "oxblood"
+        },
+        {
+          "id": "tbr-14",
+          "visible": true,
+          "title": "The Art Thief",
+          "author": "Michael Finkel",
+          "series": "",
+          "genre": "Nonfiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13460657-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#2c1b18",
+          "accentColor": "#c8a962",
+          "note": "The gripping true story of Stéphane Breitwieser, who stole hundreds of priceless artworks from European museums purely for the thrill of living among beauty.",
+          "quote": "",
+          "pages": 237,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "tbr-15",
+          "visible": true,
+          "title": "The Invisible Life of Addie LaRue",
+          "author": "V.E. Schwab",
+          "series": "",
+          "genre": "Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10092261-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788416517374-L.jpg?default=false",
+          "backColor": "#14161a",
+          "accentColor": "#d4af37",
+          "note": "In 1714 France, Addie makes a Faustian bargain to live forever—cursed to be forgotten by everyone she meets, until a bookseller remembers her name.",
+          "quote": "",
+          "pages": 504,
+          "paletteId": "moss"
+        },
+        {
+          "id": "tbr-16",
+          "visible": true,
+          "title": "Katabasis",
+          "author": "R.F. Kuang",
+          "series": "",
+          "genre": "Dark Academia Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15117021-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780063442078-L.jpg?default=false",
+          "backColor": "#241d15",
+          "accentColor": "#c8b273",
+          "note": "Two fiercely rival graduate students descend straight into Hell to rescue their advisor's soul and save their own academic futures.",
+          "quote": "",
+          "pages": 560,
+          "paletteId": "terracotta"
+        },
+        {
+          "id": "tbr-17",
+          "visible": true,
+          "title": "Jade City",
+          "author": "Fonda Lee",
+          "series": "The Green Bone Saga #1",
+          "genre": "Urban Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10401388-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781549112904-L.jpg?default=false",
+          "backColor": "#113022",
+          "accentColor": "#5fd38d",
+          "note": "In a gritty, Asian-inspired metropolis, rival clans battle for control of magical bioenergetic jade that grants superhuman power—and demands total loyalty.",
+          "quote": "",
+          "pages": 512,
+          "paletteId": "slate"
+        },
+        {
+          "id": "tbr-18",
+          "visible": true,
+          "title": "Kindred",
+          "author": "Octavia E. Butler",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8745330-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781472258229-L.jpg?default=false",
+          "backColor": "#2b211c",
+          "accentColor": "#b89f87",
+          "note": "In 1976, Dana is inexplicably pulled back in time to a pre-Civil War Maryland plantation, forced to save the life of a slaveholder to ensure her own survival.",
+          "quote": "",
+          "pages": 287,
+          "paletteId": "plum"
+        },
+        {
+          "id": "tbr-19",
+          "visible": true,
+          "title": "A Court of Thorns and Roses",
+          "author": "Sarah J. Maas",
+          "series": "A Court of Thorns and Roses #1",
+          "genre": "Romantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15254465-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9789504948629-L.jpg?default=false",
+          "backColor": "#5e1c16",
+          "accentColor": "#e8a87c",
+          "note": "After killing a wolf in the woods, nineteen-year-old huntress Feyre is dragged across the border into a treacherous, immortal faerie realm.",
+          "quote": "",
+          "pages": 451,
+          "paletteId": "amber"
+        },
+        {
+          "id": "tbr-20",
+          "visible": true,
+          "title": "The School for Thieves",
+          "author": "Peter Burns",
+          "series": "",
+          "genre": "Adventure",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781665982283/the-school-for-thieves-9781665982283_lg.jpg",
+          "coverFallbackUrl": "https://images-us.bookshop.org/ingram/9781665982283.jpg?height=600&v=v2",
+          "backColor": "#1a202c",
+          "accentColor": "#d6b05e",
+          "note": "Recruited from the streets of London into an elite alpine boarding school for clandestine arts, a young pickpocket uncovers dangerous secrets inside the Shadow League.",
+          "quote": "",
+          "pages": 352,
+          "paletteId": "cobalt"
+        },
+        {
+          "id": "tbr-21",
+          "visible": true,
+          "title": "The 7½ Deaths of Evelyn Hardcastle",
+          "author": "Stuart Turton",
+          "series": "",
+          "genre": "Mystery",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13638657-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781665253154-L.jpg?default=false",
+          "backColor": "#241313",
+          "accentColor": "#d4a84f",
+          "note": "Aiden Bishop must solve a murder at a decaying country estate by reliving the same day inside the bodies of eight different party guests.",
+          "quote": "",
+          "pages": 448,
+          "paletteId": "sage"
+        },
+        {
+          "id": "tbr-22",
+          "visible": true,
+          "title": "The Kaiju Preservation Society",
+          "author": "John Scalzi",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/isbn/9781250878533-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#2b1920",
+          "accentColor": "#f4a261",
+          "note": "Out of work during a pandemic, Jamie takes a secretive job in an alternate Earth—only to discover he's working with giant nuclear monsters.",
+          "quote": "",
+          "pages": 296,
+          "paletteId": "linen"
+        },
+        {
+          "id": "tbr-23",
+          "visible": true,
+          "title": "Our Share of Night",
+          "author": "Mariana Enriquez",
+          "series": "",
+          "genre": "Horror",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/isbn/9780451495150-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#21211b",
+          "accentColor": "#c5a059",
+          "note": "A grieving father with a dangerous supernatural gift flees across post-junta Argentina to shield his young son from a ruthless occult order.",
+          "quote": "",
+          "pages": 608,
+          "paletteId": "charcoal"
+        },
+        {
+          "id": "tbr-24",
+          "visible": true,
+          "title": "Lincoln in the Bardo",
+          "author": "George Saunders",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7909378-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788432235344-L.jpg?default=false",
+          "backColor": "#162024",
+          "accentColor": "#8db5b2",
+          "note": "Over a single night in 1862, a chorus of restless ghosts in a Georgetown cemetery witnesses Abraham Lincoln grieving his young son Willie.",
+          "quote": "",
+          "pages": 411,
+          "paletteId": "marine"
+        },
+        {
+          "id": "tbr-25",
+          "visible": true,
+          "title": "Unreasonable Hospitality",
+          "author": "Will Guidara",
+          "series": "",
+          "genre": "Nonfiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14553904-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593418574-L.jpg?default=false",
+          "backColor": "#262317",
+          "accentColor": "#e8c84a",
+          "note": "Eleven Madison Park's former co-owner shares how obsessed attention to small, joyful details can turn any business into a world-class experience.",
+          "quote": "",
+          "pages": 288,
+          "paletteId": "oxblood"
+        },
+        {
+          "id": "tbr-26",
+          "visible": true,
+          "title": "The Left Hand of Darkness",
+          "author": "Ursula K. Le Guin",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10618463-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788445070239-L.jpg?default=false",
+          "backColor": "#1f2a33",
+          "accentColor": "#a8c7dc",
+          "note": "Sent to an icy planet called Winter, an envoy must bridge profound cultural divides across a society whose inhabitants possess no fixed gender.",
+          "quote": "",
+          "pages": 304,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "tbr-27",
+          "visible": true,
+          "title": "A Darker Shade of Magic",
+          "author": "V.E. Schwab",
+          "series": "Shades of Magic #1",
+          "genre": "Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/7410930-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780765399113-L.jpg?default=false",
+          "backColor": "#2e1616",
+          "accentColor": "#d9534f",
+          "note": "Kell is one of the last travelers able to step between four parallel Londons—until a forbidden black stone sends him crashing into a sharp-witted thief.",
+          "quote": "",
+          "pages": 400,
+          "paletteId": "moss"
+        },
+        {
+          "id": "tbr-28",
+          "visible": true,
+          "title": "The Thursday Murder Club",
+          "author": "Richard Osman",
+          "series": "Thursday Murder Club #1",
+          "genre": "Mystery",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10201431-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788466427500-L.jpg?default=false",
+          "backColor": "#1c2e28",
+          "accentColor": "#e05a47",
+          "note": "Four lively retirees in a peaceful English village meet every Thursday to dissect unsolved crimes—until a real murder hits right at their doorstep.",
+          "quote": "",
+          "pages": 449,
+          "paletteId": "terracotta"
+        },
+        {
+          "id": "tbr-29",
+          "visible": true,
+          "title": "The Future",
+          "author": "Naomi Alderman",
+          "series": "",
+          "genre": "Sci-Fi Thriller",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13767236-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781668025680-L.jpg?default=false",
+          "backColor": "#2a201b",
+          "accentColor": "#e6b878",
+          "note": "Three tech billionaires retreat to luxury bunkers as the world teeters on collapse—unaware a quiet alliance is plotting to steal their future back.",
+          "quote": "",
+          "pages": 416,
+          "paletteId": "slate"
+        },
+        {
+          "id": "tbr-30",
+          "visible": true,
+          "title": "Upgrade",
+          "author": "Blake Crouch",
+          "series": "",
+          "genre": "Sci-Fi Thriller",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/13236900-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593157527-L.jpg?default=false",
+          "backColor": "#111b40",
+          "accentColor": "#5ca4ff",
+          "note": "After surviving an attack, Logan Ramsay realizes his DNA has been secretly rewritten—pushing him to stop a devastating plan to 'upgrade' humanity.",
+          "quote": "",
+          "pages": 341,
+          "paletteId": "plum"
+        },
+        {
+          "id": "tbr-31",
+          "visible": true,
+          "title": "The Gone World",
+          "author": "Tom Sweterlitsch",
+          "series": "",
+          "genre": "Sci-Fi Thriller",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/8808811-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780399167508-L.jpg?default=false",
+          "backColor": "#181a1f",
+          "accentColor": "#9aa5b1",
+          "note": "An NCIS agent investigating a brutal murder travels forward through fleeting, unstable futures to stop the mysterious Terminus from arriving early.",
+          "quote": "",
+          "pages": 394,
+          "paletteId": "amber"
+        },
+        {
+          "id": "tbr-32",
+          "visible": true,
+          "title": "You Dreamed of Empires",
+          "author": "Álvaro Enrigue",
+          "series": "",
+          "genre": "Historical Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14609258-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#2d2817",
+          "accentColor": "#c5d148",
+          "note": "A darkly comic, hallucinatory reimagining of the 1519 meeting between Moctezuma and Hernán Cortés inside dazzling Tenochtitlan.",
+          "quote": "",
+          "pages": 240,
+          "paletteId": "cobalt"
+        },
+        {
+          "id": "tbr-33",
+          "visible": true,
+          "title": "North Woods",
+          "author": "Daniel Mason",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14421778-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593597033-L.jpg?default=false",
+          "backColor": "#1a2e2e",
+          "accentColor": "#d99b52",
+          "note": "Spanning three centuries, a single New England house in the woods connects puritan fugitives, twin sisters, painters, ghosts, and the changing landscape.",
+          "quote": "",
+          "pages": 384,
+          "paletteId": "sage"
+        },
+        {
+          "id": "tbr-34",
+          "visible": true,
+          "title": "All Fours",
+          "author": "Miranda July",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14610346-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780593190289-L.jpg?default=false",
+          "backColor": "#261f1a",
+          "accentColor": "#e87ea1",
+          "note": "Setting off on a solo cross-country drive, a forty-five-year-old artist pulls into a suburban motel thirty minutes from home and radically reinvents her life.",
+          "quote": "",
+          "pages": 400,
+          "paletteId": "linen"
+        },
+        {
+          "id": "tbr-35",
+          "visible": true,
+          "title": "Cloud Atlas",
+          "author": "David Mitchell",
+          "series": "",
+          "genre": "Speculative Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/6714077-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#182936",
+          "accentColor": "#d89b56",
+          "note": "Six nested stories leap from a 19th-century Pacific voyage to a post-apocalyptic Hawaii, echoing how power, freedom, and rebellion ripple across time.",
+          "quote": "",
+          "pages": 544,
+          "paletteId": "charcoal"
+        },
+        {
+          "id": "tbr-36",
+          "visible": true,
+          "title": "Glorious Exploits",
+          "author": "Ferdia Lennon",
+          "series": "",
+          "genre": "Historical Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15259147-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781250893697-L.jpg?default=false",
+          "backColor": "#1b2832",
+          "accentColor": "#c8a96e",
+          "note": "Two out-of-work potters in ancient Sicily decide to stage Euripides' Medea in a quarry—casting captured Athenian soldiers in the leading roles.",
+          "quote": "",
+          "pages": 296,
+          "paletteId": "marine"
+        },
+        {
+          "id": "tbr-37",
+          "visible": true,
+          "title": "Playground",
+          "author": "Richard Powers",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14612530-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781324086031-L.jpg?default=false",
+          "backColor": "#0f2226",
+          "accentColor": "#4db6ac",
+          "note": "Set on a remote French Polynesian island, four intertwined lives converge around ocean conservation, artificial intelligence, and humanity's next frontier.",
+          "quote": "",
+          "pages": 400,
+          "paletteId": "oxblood"
+        },
+        {
+          "id": "tbr-38",
+          "visible": true,
+          "title": "Atmosphere",
+          "author": "Taylor Jenkins Reid",
+          "series": "",
+          "genre": "Historical Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15098710-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9789026370953-L.jpg?default=false",
+          "backColor": "#122130",
+          "accentColor": "#64b5f6",
+          "note": "Astrophysics professor Joan Goodwin joins NASA's 1980 Space Shuttle program, finding high-stakes camaraderie, quiet love, and unforgettable courage.",
+          "quote": "",
+          "pages": 352,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "tbr-39",
+          "visible": true,
+          "title": "The Employees",
+          "author": "Olga Ravn",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/isbn/9781913097257-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#24191e",
+          "accentColor": "#d9a0aa",
+          "note": "Told through terse staff memos aboard the Six-Thousand Ship, human and humanoid crew members grow strangely transformed by mysterious objects pulled from a distant planet.",
+          "quote": "",
+          "pages": 144,
+          "paletteId": "moss"
+        },
+        {
+          "id": "tbr-40",
+          "visible": true,
+          "title": "On the Edge",
+          "author": "Nate Silver",
+          "series": "",
+          "genre": "Nonfiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14658251-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#121f18",
+          "accentColor": "#4ade80",
+          "note": "Statistical analyst Nate Silver enters the world of high-stakes poker players, crypto builders, and venture capitalists to explore how 'the River' evaluates risk.",
+          "quote": "",
+          "pages": 568,
+          "paletteId": "terracotta"
+        },
+        {
+          "id": "tbr-41",
+          "visible": true,
+          "title": "Do Androids Dream of Electric Sheep?",
+          "author": "Philip K. Dick",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/207515-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788435021296-L.jpg?default=false",
+          "backColor": "#1f2228",
+          "accentColor": "#94a3b8",
+          "note": "In a dust-choked post-nuclear San Francisco, bounty hunter Rick Deckard hunts six rogue androids—blurring the thin line between human empathy and machine.",
+          "quote": "",
+          "pages": 224,
+          "paletteId": "slate"
+        },
+        {
+          "id": "tbr-42",
+          "visible": true,
+          "title": "Boom: Bubbles and the End of Stagnation",
+          "author": "Byrne Hobart",
+          "series": "",
+          "genre": "Nonfiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15101648-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#331426",
+          "accentColor": "#e86ca8",
+          "note": "A provocative economic history arguing that speculative bubbles—not cautious planning—often fund the breakthrough technologies that end stagnation.",
+          "quote": "",
+          "pages": 377,
+          "paletteId": "plum"
+        },
+        {
+          "id": "tbr-43",
+          "visible": true,
+          "title": "Audition",
+          "author": "Katie Kitamura",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/15110596-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781911717324-L.jpg?default=false",
+          "backColor": "#1e1b21",
+          "accentColor": "#a799b7",
+          "note": "When an accomplished actress meets a young man over lunch who claims to know a secret about her past, the fragile boundaries between role and reality unravel.",
+          "quote": "",
+          "pages": 208,
+          "paletteId": "amber"
+        },
+        {
+          "id": "tbr-44",
+          "visible": true,
+          "title": "The Safekeep",
+          "author": "Yael van der Wouden",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14631041-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781668034347-L.jpg?default=false",
+          "backColor": "#172420",
+          "accentColor": "#a8c686",
+          "note": "In the quiet aftermath of World War II in the Dutch countryside, a woman's rigid solitude is upended when her brother's girlfriend moves in for the summer.",
+          "quote": "",
+          "pages": 272,
+          "paletteId": "cobalt"
+        },
+        {
+          "id": "tbr-45",
+          "visible": true,
+          "title": "Circular Motion",
+          "author": "Alex Foster",
+          "series": "",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://images.penguinrandomhouse.com/cover/9780802164483",
+          "coverFallbackUrl": "https://images-us.bookshop.org/ingram/9780802164483.jpg?height=600&v=v2",
+          "backColor": "#161b26",
+          "accentColor": "#f0a060",
+          "note": "A sharp speculative debut tracking ordinary lives bending around accelerating orbital time and the fragile distance between staying grounded and drifting away.",
+          "quote": "",
+          "pages": 368,
+          "paletteId": "sage"
+        },
+        {
+          "id": "tbr-46",
+          "visible": true,
+          "title": "The Vanishing Half",
+          "author": "Brit Bennett",
+          "series": "",
+          "genre": "Literary Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10095692-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9788439738640-L.jpg?default=false",
+          "backColor": "#1f1d36",
+          "accentColor": "#d87f9f",
+          "note": "Identical twin sisters flee a small Southern Black community at sixteen—choosing radically different paths as one quietly crosses the racial line for good.",
+          "quote": "",
+          "pages": 376,
+          "paletteId": "linen"
+        },
+        {
+          "id": "tbr-47",
+          "visible": true,
+          "title": "The Ballad of Songbirds and Snakes",
+          "author": "Suzanne Collins",
+          "series": "The Hunger Games #0",
+          "genre": "Dystopian",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/14421833-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#1e2618",
+          "accentColor": "#d4af37",
+          "note": "Decades before Katniss, eighteen-year-old Coriolanus Snow mentors the District 12 tribute in the tenth Hunger Games—setting his ruthless ambition in motion.",
+          "quote": "",
+          "pages": 528,
+          "paletteId": "charcoal"
+        },
+        {
+          "id": "tbr-48",
+          "visible": true,
+          "title": "The House in the Cerulean Sea",
+          "author": "T.J. Klune",
+          "series": "Cerulean Chronicles #1",
+          "genre": "Cozy Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/9312772-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9798891642577-L.jpg?default=false",
+          "backColor": "#1e3a42",
+          "accentColor": "#7ec8c2",
+          "note": "A by-the-book caseworker visits a seaside orphanage housing six wonderfully chaotic magical children—and discovers an unexpected place called home.",
+          "quote": "",
+          "pages": 416,
+          "paletteId": "marine"
+        },
+        {
+          "id": "tbr-49",
+          "visible": true,
+          "title": "What Is the What",
+          "author": "Dave Eggers",
+          "series": "",
+          "genre": "Biographical Fiction",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/959687-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781439560617-L.jpg?default=false",
+          "backColor": "#2e1a12",
+          "accentColor": "#e88a3a",
+          "note": "A deeply moving novelization of Valentino Achak Deng's real-life journey as one of the Lost Boys fleeing civil war in Sudan toward a new life in America.",
+          "quote": "",
+          "pages": 475,
+          "paletteId": "oxblood"
+        },
+        {
+          "id": "tbr-50",
+          "visible": true,
+          "title": "Magic for Liars",
+          "author": "Sarah Gailey",
+          "series": "",
+          "genre": "Urban Fantasy Mystery",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/10180749-L.jpg?default=false",
+          "coverFallbackUrl": "",
+          "backColor": "#3b1712",
+          "accentColor": "#f4a261",
+          "note": "Non-magical private eye Ivy Gamble investigates a gruesome murder at the elite magic academy where her estranged twin sister teaches.",
+          "quote": "",
+          "pages": 336,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "tbr-51",
+          "visible": true,
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "series": "Dune #1",
+          "genre": "Sci-Fi",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/11481354-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781402523809-L.jpg?default=false",
+          "backColor": "#301d12",
+          "accentColor": "#e0a04a",
+          "note": "On the harsh desert world of Arrakis—sole source of the vital spice melange—young Paul Atreides is drawn into imperial betrayal, prophecy, and survival.",
+          "quote": "",
+          "pages": 604,
+          "paletteId": "moss"
+        },
+        {
+          "id": "tbr-52",
+          "visible": true,
+          "title": "1Q84",
+          "author": "Haruki Murakami",
+          "series": "1Q84 #1-3",
+          "genre": "Magical Realism",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://covers.openlibrary.org/b/id/11153243-L.jpg?default=false",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9789025441487-L.jpg?default=false",
+          "backColor": "#2b1d24",
+          "accentColor": "#e6b8c4",
+          "note": "In 1984 Tokyo, an assassin and an aspiring novelist drift into a haunting parallel year marked by two moons, shadowy cults, and a pull toward each other.",
+          "quote": "",
+          "pages": 944,
+          "paletteId": "terracotta"
+        }
+      ];
+
 
       /* Baked-in 2026 reading snapshot for instant offline-safe first paint */
       const PALETTES = [
@@ -3408,6 +4458,63 @@
           backColor: "#113825",
           backAccent: "#6be2a8",
           summary: "Twelve-year-old small-town soccer phenom Leo K. Doyle gets a surprise invite to try out for the London Dragons—an elite Premier League youth academy where only eleven of two hundred players make the team."
+        },
+        {
+          "id": "book-23",
+          "visible": true,
+          "title": "A Wrinkle in Time",
+          "author": "Madeleine L'Engle",
+          "series": "Time Quintet #1",
+          "genre": "Sci-Fi / Fantasy",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://images-us.bookshop.org/ingram/9780312367541.jpg?height=600&v=v2",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9780312367541-L.jpg?default=false",
+          "backColor": "#14233c",
+          "accentColor": "#7ec8f2",
+          "note": "On a dark and stormy night, Meg Murry, her younger brother Charles Wallace, and friend Calvin are whisked through a wrinkle in space and time to rescue Meg's missing scientist father from a shadowy cosmic force.",
+          "quote": "",
+          "pages": 256,
+          "paletteId": "midnight"
+        },
+        {
+          "id": "book-24",
+          "visible": true,
+          "title": "The Academy IV: Title Fight",
+          "author": "T.Z. Layton",
+          "series": "The Academy #4",
+          "genre": "Sports / Middle Grade",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://images-us.bookshop.org/ingram/9781464267215.jpg?height=600&v=v2",
+          "coverFallbackUrl": "https://images-us.bookshop.org/ingram/9781955804189.jpg?height=600&v=v2",
+          "backColor": "#122d22",
+          "accentColor": "#f0c44d",
+          "note": "With the stakes higher than ever in the Youth Premier League, Leo K. Doyle and his teammates must overcome fierce rivals and mounting pressure to prove they have what it takes in a true title fight.",
+          "quote": "",
+          "pages": 304,
+          "paletteId": "moss"
+        },
+        {
+          "id": "book-25",
+          "visible": true,
+          "title": "The Academy V: Cup of Nations",
+          "author": "T.Z. Layton",
+          "series": "The Academy #5",
+          "genre": "Sports / Middle Grade",
+          "finishedDate": "",
+          "finishedMonth": "",
+          "rating": 0,
+          "coverUrl": "https://images-us.bookshop.org/ingram/9781955804271.jpg?height=600&v=v2",
+          "coverFallbackUrl": "https://covers.openlibrary.org/b/isbn/9781464268281-L.jpg?default=false",
+          "backColor": "#13223b",
+          "accentColor": "#e05347",
+          "note": "Called up to represent the host nation with the junior national team, Leo K. Doyle faces the weight of a country's expectations as he fights to unite his teammates on the international stage.",
+          "quote": "",
+          "pages": 304,
+          "paletteId": "cobalt"
         }
       ];
 
@@ -3436,6 +4543,11 @@
       /* State */
       let state = {
         books: loadBooks(),
+        readBooks: [],
+        tbrBooks: [],
+        activeShelf: "read",
+        readOrderIds: [],
+        tbrOrderIds: [],
         viewMode: "stack",
         theme: loadTheme(),
         activeGenre: "All",
@@ -3634,10 +4746,82 @@
         return filterDismissed(mergeSeedCovers(SEED_BOOKS.map(b => ({ ...b })), true));
       }
 
+      function loadTbrBooks() {
+        const dismissed = loadDismissedIds();
+        const filterDismissed = (list) => list.filter(b => b && b.id && !dismissed.has(b.id));
+        try {
+          const raw = localStorage.getItem(TBR_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return filterDismissed(parsed.filter(b => b && typeof b === "object" && (b.title || b.id)));
+            }
+          }
+        } catch (_) {}
+        return filterDismissed(SEED_TBR.map(b => ({ ...b })));
+      }
+
       function saveBooks() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.books));
+          if (state.activeShelf === "tbr") {
+            state.tbrBooks = state.books;
+            localStorage.setItem(TBR_STORAGE_KEY, JSON.stringify(state.tbrBooks));
+          } else {
+            state.readBooks = state.books;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.readBooks));
+          }
         } catch (_) {}
+      }
+
+      function preloadActiveCovers() {
+        if (typeof Image === "undefined") return;
+        const list = (state.books || []).slice(0, 12);
+        list.forEach(b => {
+          if (b && b.coverUrl) {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = b.coverUrl;
+          }
+        });
+      }
+
+      function toggleShelf() {
+        if (typeof triggerHaptic === "function") triggerHaptic(10);
+        // Save current shelf state
+        if (state.activeShelf === "tbr") {
+          state.tbrBooks = state.books;
+          state.tbrOrderIds = state.stackOrderIds;
+        } else {
+          state.readBooks = state.books;
+          state.readOrderIds = state.stackOrderIds;
+        }
+        const nextShelf = state.activeShelf === "tbr" ? "read" : "tbr";
+        state.activeShelf = nextShelf;
+        const isTbr = nextShelf === "tbr";
+        state.books = isTbr ? state.tbrBooks : state.readBooks;
+        const savedOrder = isTbr ? state.tbrOrderIds : state.readOrderIds;
+        state.stackOrderIds = (savedOrder && savedOrder.length)
+          ? syncStackOrder(state.books, savedOrder)
+          : shuffleArray(state.books.map(b => b.id));
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        state.activeGenre = "All";
+
+        const btn = document.getElementById("tbrToggleBtn");
+        if (btn) {
+          btn.classList.toggle("is-active", isTbr);
+          btn.setAttribute("aria-pressed", isTbr ? "true" : "false");
+          btn.setAttribute("aria-label", isTbr ? "Switch to 2026 Read stack" : "Switch to Want to Read (TBR)");
+          btn.title = isTbr ? "Showing TBR — tap for Read" : "Want to Read (TBR)";
+        }
+        const searchEl = document.getElementById("searchInput");
+        if (searchEl) searchEl.placeholder = isTbr ? "Search TBR..." : "Search books...";
+        preloadActiveCovers();
+        renderAll();
+        if (typeof showToast === "function") {
+          const visCount = state.books.filter(b => b.visible !== false).length;
+          showToast(isTbr ? `Want to Read · ${visCount} books` : `2026 Read · ${visCount} books`);
+        }
       }
 
       /* Gesture-only haptics (Android vibrate + iOS Safari 17.4+/18+ switch label) */
@@ -3684,35 +4868,67 @@
       }
 
       let sheetSyncInFlight = false;
+      function bookSig(list) {
+        return JSON.stringify((list || []).map(b => [b.id, b.title, b.author, b.rating, b.coverUrl, b.note, b.backColor, b.pages || 0, b.visible !== false]));
+      }
+      async function fetchSheetTab(url) {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return null;
+        const csvText = await res.text();
+        const parsedRows = parseCsvRfc4180(csvText);
+        const mapped = mapSheetRowsToBooks(parsedRows);
+        return mapped.length > 0 ? mapped : null;
+      }
       async function syncFromSheet() {
         if (sheetSyncInFlight) return;
         sheetSyncInFlight = true;
         try {
-          const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-          if (!res.ok) return;
-          const csvText = await res.text();
-          const parsedRows = parseCsvRfc4180(csvText);
-          const remoteBooks = mapSheetRowsToBooks(parsedRows);
-          if (remoteBooks.length === 0) return;
-
+          const [remoteRead, remoteTbr] = await Promise.all([
+            fetchSheetTab(SHEET_CSV_URL).catch(() => null),
+            fetchSheetTab(TBR_SHEET_CSV_URL).catch(() => null)
+          ]);
           const dismissed = loadDismissedIds();
-          const activeRemote = remoteBooks.filter(b => b.visible !== false && !dismissed.has(b.id));
+          let changedActive = false;
 
-          const prevSig = JSON.stringify(state.books.map(b => [b.id, b.title, b.author, b.rating, b.coverUrl, b.note, b.backColor, b.pages || 0, b.visible !== false]));
-          const nextSig = JSON.stringify(activeRemote.map(b => [b.id, b.title, b.author, b.rating, b.coverUrl, b.note, b.backColor, b.pages || 0, b.visible !== false]));
-          if (prevSig === nextSig) return;
+          if (remoteRead) {
+            const activeRead = remoteRead.filter(b => b.visible !== false && !dismissed.has(b.id));
+            if (bookSig(state.readBooks) !== bookSig(activeRead)) {
+              state.readBooks = activeRead;
+              state.readOrderIds = syncStackOrder(activeRead, state.readOrderIds);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(activeRead)); } catch (_) {}
+              if (state.activeShelf === "read") {
+                const prevTopId = (getStackBooks()[state.currentIndex] || {}).id;
+                state.books = activeRead;
+                state.stackOrderIds = state.readOrderIds;
+                const keepIdx = prevTopId ? getStackBooks().findIndex(b => b.id === prevTopId) : -1;
+                state.currentIndex = keepIdx >= 0 ? keepIdx : 0;
+                changedActive = true;
+              }
+            }
+          }
 
-          const prevTopId = (getStackBooks()[state.currentIndex] || {}).id;
-          state.books = activeRemote;
-          state.stackOrderIds = syncStackOrder(state.books, state.stackOrderIds);
-          saveBooks();
+          if (remoteTbr) {
+            const activeTbr = remoteTbr.filter(b => b.visible !== false && !dismissed.has(b.id));
+            if (bookSig(state.tbrBooks) !== bookSig(activeTbr)) {
+              state.tbrBooks = activeTbr;
+              state.tbrOrderIds = syncStackOrder(activeTbr, state.tbrOrderIds);
+              try { localStorage.setItem(TBR_STORAGE_KEY, JSON.stringify(activeTbr)); } catch (_) {}
+              if (state.activeShelf === "tbr") {
+                const prevTopId = (getStackBooks()[state.currentIndex] || {}).id;
+                state.books = activeTbr;
+                state.stackOrderIds = state.tbrOrderIds;
+                const keepIdx = prevTopId ? getStackBooks().findIndex(b => b.id === prevTopId) : -1;
+                state.currentIndex = keepIdx >= 0 ? keepIdx : 0;
+                changedActive = true;
+              }
+            }
+          }
 
-          const newStack = getStackBooks();
-          const keepIdx = prevTopId ? newStack.findIndex(b => b.id === prevTopId) : -1;
-          state.currentIndex = keepIdx >= 0 ? keepIdx : 0;
-          const activeTop = document.querySelector(".deck-card.is-top");
-          if (state.viewMode !== "stack" || (!state.isFlipped && !(activeTop && activeTop.dataset.flipping === "1"))) {
-            renderAll();
+          if (changedActive) {
+            const activeTop = document.querySelector(".deck-card.is-top");
+            if (state.viewMode !== "stack" || (!state.isFlipped && !(activeTop && activeTop.dataset.flipping === "1"))) {
+              renderAll();
+            }
           }
         } catch (_) {
           // Offline or blocked: silently keep cached/snapshot books
@@ -5329,7 +6545,11 @@
         }
         syncThemeUi();
 
-        const searchToggleBtn = document.getElementById("searchToggleBtn");
+        const tbrToggleBtn = document.getElementById("tbrToggleBtn");
+      if (tbrToggleBtn) {
+        tbrToggleBtn.addEventListener("click", () => toggleShelf());
+      }
+      const searchToggleBtn = document.getElementById("searchToggleBtn");
         const browseToolbar = document.getElementById("browseToolbar");
         const searchInput = document.getElementById("searchInput");
         if (searchToggleBtn && browseToolbar && searchInput) {
@@ -5488,7 +6708,11 @@
       }
 
       // Fresh randomized Stack order on every visit (Grid/List/Pile stay in logical order)
-      state.stackOrderIds = shuffleArray(state.books.map(b => b.id));
+      state.readBooks = state.books;
+      state.tbrBooks = loadTbrBooks();
+      state.readOrderIds = shuffleArray(state.readBooks.map(b => b.id));
+      state.tbrOrderIds = shuffleArray(state.tbrBooks.map(b => b.id));
+      state.stackOrderIds = state.readOrderIds;
       state.peekSide = pickNextPeekSide();
 
       initEvents();
